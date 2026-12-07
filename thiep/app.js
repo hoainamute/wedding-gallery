@@ -1,52 +1,72 @@
 'use strict';
 /* ===================== CONFIG — sửa mọi dữ liệu tại đây ===================== */
-const MAP = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const MAP_SEARCH = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const MAP_EMBED  = q => 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+
 const CONFIG = {
-  groom: { short: 'HOÀI NAM', first: 'NGUYỄN', last: 'HOÀI NAM', rank: 'Út Nam',
-    bank: { name: 'Vietcombank', no: '0123456789', holder: 'NGUYEN HOAI NAM', qr: 'assets/photos/qr-groom.webp' } },
-  bride: { short: 'LỆ HẰNG', first: 'TRẦN ĐOÀN', last: 'LỆ HẰNG', rank: 'Út Nữ',
-    bank: { name: 'Vietcombank', no: '9876543210', holder: 'TRAN DOAN LE HANG', qr: 'assets/photos/qr-bride.webp' } },
+  groom: {
+    short: 'Hoài Nam', full: 'Nguyễn Hoài Nam', rank: 'Út Nam',
+    bank: { bankId: 'VCB', name: 'Vietcombank', no: '0181003610597', holder: 'NGUYEN HOAI NAM', qr: '' }
+  },
+  bride: {
+    short: 'Lệ Hằng', full: 'Trần Đoàn Lệ Hằng', rank: 'Út Nữ',
+    bank: { bankId: 'VCB', name: 'Vietcombank', no: '1017042089', holder: 'TRAN DOAN LE HANG', qr: '' }
+  },
   ymd: [2027, 1, 1],
-  date: '2027-01-01T00:00:00+07:00',
-  dateText: '01.01.2027',
-  weekday: 'Thứ Sáu',
-  lunar: '(Nhằm ngày 24 tháng 11 năm Bính Ngọ)',
-  quote: 'Giữa muôn vàn chặng đường, thật hạnh phúc khi tìm thấy nhau và cùng viết tiếp một chương mới.',
+  date: '2027-01-01T08:00:00+07:00',
+  dateLong: '01 tháng 01, 2027',
+  weekday: 'THỨ SÁU',
+  lunar: 'TỨC NGÀY 24 THÁNG 11 NĂM BÍNH NGỌ',
   families: {
-    gai:  { label: 'Nhà Gái',  title: 'LỄ VU QUY', father: 'TRẦN MINH HÙNG', mother: 'ĐOÀN THỊ NHI',
+    gai:  { label: 'Nhà Gái',  title: 'LỄ VU QUY',  father: 'Trần Minh Hùng', mother: 'Đoàn Thị Nhi',
             addr: 'Thôn Ninh Mã, Xã Đại Lãnh, Tỉnh Khánh Hòa' },
-    trai: { label: 'Nhà Trai', title: 'LỄ TÂN HÔN', father: 'NGUYỄN HIỆP', mother: 'PHAN THỊ HIỀN',
+    trai: { label: 'Nhà Trai', title: 'LỄ TÂN HÔN', father: 'Nguyễn Hiệp',    mother: 'Phan Thị Hiền',
             addr: 'Thôn Đông Nam, Xã Đại Lãnh, Tỉnh Khánh Hòa' }
   },
   events: {
     gai: {
-      ceremony: { time: '08:00', venue: 'TƯ GIA', addr: 'Thôn Ninh Mã, Xã Đại Lãnh, Tỉnh Khánh Hòa',
-                  map: MAP('Thôn Ninh Mã, Xã Đại Lãnh, Khánh Hòa') },
-      party: { time: '17:00', venue: 'NHÀ HÀNG TIỆC CƯỚI THIỆN NGA', addr: 'Thôn Ninh Mã, Xã Đại Lãnh, Tỉnh Khánh Hòa',
-               map: MAP('Nhà hàng tiệc cưới Thiện Nga, Đại Lãnh, Khánh Hòa') }
+      ceremonyTime: '08:00', ceremonyVenue: 'Tư gia Nhà Gái',
+      partyTime: '17:30', welcomeTime: '17:00',
+      venue: 'Nhà Hàng Tiệc Cưới Thiện Nga',
+      addr: 'Thôn Ninh Mã, Xã Đại Lãnh, Tỉnh Khánh Hòa',
+      mapUrl: 'https://www.google.com/maps/place/Nh%C3%A0+H%C3%A0ng+Ti%E1%BB%87c+C%C6%B0%E1%BB%9Bi+Thi%E1%BB%87n+Nga/@12.7986685,109.3523997,1020m/data=!3m2!1e3!4b1!4m6!3m5!1s0x31701d880df089a7:0x26a733063a6d2339!8m2!3d12.7986633!4d109.35498!16s%2Fg%2F11jz8m8m_f',
+      mapEmbed: 'https://maps.google.com/maps?q=12.7986633,109.35498(Nh%C3%A0+H%C3%A0ng+Ti%E1%BB%87c+C%C6%B0%E1%BB%9Bi+Thi%E1%BB%87n+Nga)&t=&z=16&ie=UTF8&iwloc=&output=embed'
     },
     trai: {
-      ceremony: { time: '09:00', venue: 'TƯ GIA', addr: 'Thôn Đông Nam, Xã Đại Lãnh, Tỉnh Khánh Hòa',
-                  map: MAP('Thôn Đông Nam, Xã Đại Lãnh, Khánh Hòa') },
-      party: { time: '11:00', venue: 'NHÀ HÀNG TIỆC CƯỚI CÔNG QUANG', addr: 'Thôn Đông Bắc, Xã Đại Lãnh, Tỉnh Khánh Hòa',
-               map: MAP('Nhà hàng tiệc cưới Công Quang, Đại Lãnh, Khánh Hòa') }
+      ceremonyTime: '09:00', ceremonyVenue: 'Tư gia Nhà Trai',
+      partyTime: '11:30', welcomeTime: '11:00',
+      venue: 'Nhà Hàng Tiệc Cưới Công Quang',
+      addr: 'Thôn Đông Bắc, Xã Đại Lãnh, Tỉnh Khánh Hòa',
+      mapUrl: 'https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+c%C3%B4ng+quang/@12.8368415,109.3623908,1020m/data=!3m2!1e3!4b1!4m6!3m5!1s0x316fe300135eb169:0x3e4d57e910eb3ee!8m2!3d12.8368363!4d109.3649711!16s%2Fg%2F11wbfbhy6q',
+      mapEmbed: 'https://maps.google.com/maps?q=12.8368363,109.3649711(Nh%C3%A0+h%C3%A0ng+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+C%C3%B4ng+Quang)&t=&z=16&ie=UTF8&iwloc=&output=embed'
     }
   },
-  photos: {
-    hero: 'assets/photos/hero.webp', bride: 'assets/photos/bride.webp', groom: 'assets/photos/groom.webp',
-    album: ['01', '02', '03', '04', '05', '06', '07', '08'].map(n => `assets/photos/album-${n}.webp`)
-  },
+  dressCode: ['#2b2a28', '#a78555', '#edeae1'],
+  timeline: [
+    { time: '08:00', title: 'Lễ Vu Quy tại tư gia Nhà Gái' },
+    { time: '09:00', title: 'Lễ Tân Hôn tại tư gia Nhà Trai' },
+    { time: '11:00', title: 'Đón khách tiệc Nhà Trai (Công Quang)' },
+    { time: '11:30', title: 'Khai tiệc chung vui Nhà Trai' },
+    { time: '17:00', title: 'Đón khách tiệc Nhà Gái (Thiện Nga)' },
+    { time: '17:30', title: 'Nghi thức thành hôn & Khai tiệc Nhà Gái' },
+    { time: '18:30', title: 'Cô dâu chú rể chúc mừng từng bàn' },
+    { time: '20:30', title: 'Chụp ảnh kỷ niệm & Kết thúc tiệc' }
+  ],
+  photos: [
+    'assets/photos/p01.enc', 'assets/photos/p02.enc', 'assets/photos/p03.enc',
+    'assets/photos/p04.enc', 'assets/photos/p05.enc', 'assets/photos/p06.enc',
+    'assets/photos/p07.enc', 'assets/photos/p08.enc', 'assets/photos/p09.enc',
+    'assets/photos/p10.enc'
+  ],
   music: [
-    { src: 'assets/music/01.mp3', title: 'Bài 1' }, { src: 'assets/music/02.mp3', title: 'Bài 2' },
-    { src: 'assets/music/03.mp3', title: 'Bài 3' }, { src: 'assets/music/04.mp3', title: 'Bài 4' },
-    { src: 'assets/music/05.mp3', title: 'Bài 5' }
+    { src: 'assets/music/Gặp Gỡ, Yêu Đương Và Được Bên Em.mp3', title: 'Gặp Gỡ, Yêu Đương Và Được Bên Em' }
   ],
   wishes: [
-    { name: 'Gia đình bác Minh', text: 'Chúc hai cháu trăm năm hạnh phúc, sớm đón tin vui!' },
-    { name: 'Hội bạn thân ĐH', text: 'Chúc Hoài Nam & Lệ Hằng mãi ngọt ngào như ngày đầu tiên.' },
-    { name: 'Chị Ngọc Lan', text: 'Trăm năm tình viên mãn, bạc đầu nghĩa phu thê!' }
+    { name: 'Gia đình bác Minh', time: '09:15 20/12/2026', text: 'Chúc hai cháu thương nhau trọn đời, nhà lúc nào cũng ấm êm.' },
+    { name: 'Hội bạn thân ĐH',   time: '14:20 22/12/2026', text: 'Mừng hạnh phúc hai bạn! Cùng nhau đi hết đoạn đường dài phía trước nhé.' },
+    { name: 'Chị Ngọc Lan',      time: '18:45 25/12/2026', text: 'Trăm năm tình viên mãn, bạc đầu nghĩa phu thê. Chúc mừng Nam & Hằng!' }
   ],
-  rsvpUrl: '' // URL Google Apps Script (Web app). Để trống = chỉ lưu tạm trên máy khách.
+  rsvpUrl: '' // URL Google Apps Script Web App. Để trống = lưu tạm trên máy khách.
 };
 /* ============================================================================ */
 
@@ -58,548 +78,498 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* bỏ qua */ } }
 };
-const frame = $('#frame'), stage = $('#stage'), intro = $('#intro');
+const shell = $('#shell'), stage = $('#stage'), intro = $('#intro');
 const W = ['trai', 'gai'].includes(Q.get('w')) ? Q.get('w') : null;
 const GUEST = (Q.get('to') || '').trim().slice(0, 60);
-const E = CONFIG.events, F = CONFIG.families, P = CONFIG.photos;
+const g = CONFIG.groom, b = CONFIG.bride, F = CONFIG.families, E = CONFIG.events;
+let activeSide = W || 'gai';
+/* Nhà Gái (mặc định): Cô Dâu đứng trước · Nhà Trai (?w=trai): Chú Rể đứng trước */
+const firstP = W === 'trai' ? g : b;
+const secondP = W === 'trai' ? b : g;
+document.title = `${firstP.short} & ${secondP.short} — Thiệp Cưới Hoa Rum Trắng`;
 
-/* ---------- SVG icon nét mảnh tự vẽ ---------- */
-const I = {
-  pin: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 14.5S3 9.6 3 6.2a5 5 0 0 1 10 0c0 3.4-5 8.3-5 8.3Z"/><circle cx="8" cy="6.2" r="1.7"/></svg>',
-  cal: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="12" height="11"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>',
-  copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>',
-  play: '<svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg>',
-  pause: '<svg viewBox="0 0 16 16"><path d="M5 3v10M11 3v10"/></svg>',
-  prev: '<svg viewBox="0 0 16 16"><path d="M4 3v10M13 3L6 8l7 5z"/></svg>',
-  next: '<svg viewBox="0 0 16 16"><path d="M12 3v10M3 3l7 5-7 5z"/></svg>',
-  close: '<svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg>',
-  left: '<svg viewBox="0 0 16 16"><path d="M10 2L4 8l6 6"/></svg>',
-  right: '<svg viewBox="0 0 16 16"><path d="M6 2l6 6-6 6"/></svg>',
-  heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-7.5-10.2a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.2-7.5 10.2Z"/></svg>'
-};
+/* ---------- Giải mã ảnh .enc trên RAM & vẽ lên <canvas> (chống tải trực tiếp) ---------- */
+const ENC_KEY = new TextEncoder().encode('LH-HN-2027-CALLA-LILY');
+const photoCache = new Map();
+async function decodeEnc(url) {
+  if (photoCache.has(url)) return photoCache.get(url);
+  const res = await fetch(url);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  const klen = ENC_KEY.length;
+  for (let i = 0; i < buf.length; i++) buf[i] ^= ENC_KEY[i % klen] ^ ((i * 31) & 0xFF);
+  const blob = new Blob([buf], { type: 'image/jpeg' });
+  const bmp = await createImageBitmap(blob);
+  photoCache.set(url, bmp);
+  return bmp;
+}
+async function paintCanvas(url, cv, mode = 'cover') {
+  try {
+    const bmp = await decodeEnc(url);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (mode === 'cover') {
+      const cw = cv.clientWidth || 236, ch = cv.clientHeight || 320;
+      cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+      const ctx = cv.getContext('2d');
+      const sc = Math.max(cv.width / bmp.width, cv.height / bmp.height);
+      const dw = bmp.width * sc, dh = bmp.height * sc;
+      const dx = (cv.width - dw) / 2, dy = (cv.height - dh) * 0.22;
+      ctx.drawImage(bmp, dx, dy, dw, dh);
+    } else {
+      const maxW = Math.min(window.innerWidth * 0.92, 920), maxH = window.innerHeight * 0.84;
+      const sc = Math.min(maxW / bmp.width, maxH / bmp.height, 1);
+      const cw = Math.round(bmp.width * sc), ch = Math.round(bmp.height * sc);
+      cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+      cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+      cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    }
+  } catch { /* bỏ qua nếu mất mạng */ }
+}
+document.addEventListener('contextmenu', e => { if (e.target.closest('.cf-card, .lb')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.closest('.cf-card, .lb')) e.preventDefault(); });
 
-/* ---------- ảnh: lazy, WebP, có width/height, thiếu file thì sinh placeholder SVG ---------- */
-const enc = s => 'data:image/svg+xml,' + encodeURIComponent(s);
-function ph(label, w, h) {
-  return enc(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#E6DAC0"/><path d="M0 ${h}L${w} 0" stroke="#7A5230" stroke-opacity=".14"/><rect x="${w * .07}" y="${h * .07}" width="${w * .86}" height="${h * .86}" fill="none" stroke="#7A5230" stroke-opacity=".3" stroke-dasharray="2 6"/><text x="50%" y="54%" text-anchor="middle" font-family="Georgia,serif" font-size="${Math.min(w, h) * .2}" fill="#7A5230" fill-opacity=".55">${label}</text></svg>`);
-}
-function qrph(seed) {
-  let s = seed, r = '', n = 21;
-  const rnd = () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
-  const fin = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    let on = rnd() > .52;
-    if (fin(x, y)) { const a = x % 14, b = y % 14; on = a === 0 || a === 6 || b === 0 || b === 6 || (a > 1 && a < 5 && b > 1 && b < 5); }
-    if (on) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
-  }
-  return enc(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" width="210" height="210" shape-rendering="crispEdges" fill="#7A5230">${r}</svg>`);
-}
-function hydrate(root) {
-  $$('img[data-src]', root).forEach(i => {
-    const w = +i.getAttribute('width'), h = +i.getAttribute('height'), l = i.dataset.l || '';
-    i.loading = 'lazy'; i.decoding = 'async';
-    i.onerror = () => { i.onerror = null; i.src = i.dataset.k === 'qr' ? qrph(+l || 7) : ph(l, w, h); };
-    i.src = i.dataset.src;
-    i.removeAttribute('data-src');
-  });
-}
-const img = (src, label, w, h, alt = '', kind = '') =>
-  `<img data-src="${src}" data-l="${label}" data-k="${kind}" width="${w}" height="${h}" alt="${alt}">`;
+/* ---------- Minh họa Hoa Rum Trắng (White Calla Lily) màu nước ---------- */
+const CALLA = `<svg viewBox="0 0 220 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#f5f5ec"/><stop offset="100%" stop-color="#d7dcc6"/></linearGradient>
+    <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8c9d72" stop-opacity=".55"/><stop offset="100%" stop-color="#5c5f3e" stop-opacity=".34"/></linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4ad5a"/><stop offset="100%" stop-color="#a78555"/></linearGradient>
+  </defs>
+  <path d="M196 226C174 156 138 112 72 78C104 128 134 170 182 230Z" fill="url(#lf)"/>
+  <path d="M168 232C128 184 82 152 24 134C68 176 112 206 160 234Z" fill="url(#lf)" opacity=".72"/>
+  <path d="M194 234C166 166 142 126 106 82" stroke="#6c7e54" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M174 234C140 184 106 154 66 132" stroke="#6c7e54" stroke-width="2" stroke-linecap="round" opacity=".82"/>
+  <path d="M126 102C138 66 116 26 74 18C94 40 86 64 76 80C90 98 110 112 126 102Z" fill="url(#sp)" stroke="#cdd2bc" stroke-width="1"/>
+  <path d="M114 92C108 72 96 54 84 44" stroke="url(#st)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 146C88 118 66 92 30 88C48 104 42 122 36 136C50 148 70 154 84 146Z" fill="url(#sp)" stroke="#cdd2bc" stroke-width="1"/>
+  <path d="M74 138C66 122 56 112 44 106" stroke="url(#st)" stroke-width="3.2" stroke-linecap="round"/>
+</svg>`;
 
-/* ---------- tách chữ để reveal từng ký tự ---------- */
-function split(el, delay = 0) {
-  const t = el.textContent;
-  el.setAttribute('aria-label', t); el.textContent = '';
-  [...t].forEach((c, i) => {
-    const m = document.createElement('span'), s = document.createElement('span');
-    m.className = 'ch'; m.setAttribute('aria-hidden', 'true');
-    s.textContent = c === ' ' ? '\u00a0' : c; s.style.setProperty('--i', i);
-    m.append(s); el.append(m);
-  });
-  el.style.setProperty('--d', delay + 'ms');
-}
+const PETAL_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><g><ellipse cx="12" cy="5" rx="2.2" ry="4.5"/><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(120 12 12)"/><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(180 12 12)"/><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(240 12 12)"/><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(300 12 12)"/></g><circle cx="12" cy="12" r="1.8" fill-opacity=".45"/></svg>`;
+const HEART_SOLID = `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+const MUSIC_NOTE = `<svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
 
-/* ---------- tờ lịch tháng 01/2027 đánh dấu trái tim ngày cưới (CineLove widget) ---------- */
-function buildCalendar() {
-  const [Y, M, D] = CONFIG.ymd;
-  const firstDow = (new Date(Y, M - 1, 1).getDay() + 6) % 7; // Thứ 2 = 0
-  const daysInMonth = new Date(Y, M, 0).getDate();
-  const wk = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(w => `<i>${w}</i>`).join('');
-  let cells = '';
-  for (let k = 0; k < firstDow; k++) cells += '<span></span>';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const mark = d === D;
-    cells += `<span class="${mark ? 'mark' : ''}">${d}${mark ? I.heart : ''}</span>`;
-  }
-  return `<div class="cal-box a-pop" style="--d:150ms">
-    <div class="cal-head"><span class="m">THÁNG ${String(M).padStart(2, '0')}</span><span class="y">${Y}</span></div>
-    <div class="cal-grid">${wk}${cells}</div>
-  </div>`;
-}
-
-/* ---------- dựng DOM từ CONFIG ---------- */
-const g = CONFIG.groom, b = CONFIG.bride;
-const fam = k => `<div><h3 class="xs">${F[k].label}</h3><p><b>Ông ${F[k].father}</b><b>Bà ${F[k].mother}</b><span class="ad">${F[k].addr}</span></p></div>`;
-const row = (k, t, ev) => `<div class="row">
-  <span class="xs k">${k}</span><b class="t">${ev.time}</b>
-  <p>tại <b>${ev.venue}</b><br>${ev.addr}</p>
-  <div class="acts">
-    <a class="lnk" href="${ev.map}" target="_blank" rel="noopener">${I.pin}Chỉ đường</a>
-    <button class="lnk" type="button" data-ics="${t}" data-k="${k}" data-ev="${ev === E.gai.ceremony ? 'gai.ceremony' : ev === E.gai.party ? 'gai.party' : ev === E.trai.ceremony ? 'trai.ceremony' : 'trai.party'}">${I.cal}Thêm vào lịch</button>
-  </div></div>`;
-const panel = k => `<article class="ev" data-side="${k}" ${W || k === 'gai' ? '' : 'hidden'}>
-  <h3 class="disp">${F[k].label}</h3>
-  ${row('Hôn lễ', k, E[k].ceremony)}<div class="dots"></div>${row('Tiệc cưới', k, E[k].party)}</article>`;
-const gift = (p, r, seed) => `<div class="gf a-pop" style="--d:${seed * 120}ms">
-  <div class="qr">${img(p.bank.qr, seed, 210, 210, 'Mã QR ' + p.short, 'qr')}</div>
-  <div><b>${r}</b><div class="no">${p.bank.no}</div><small>${p.bank.name} · ${p.bank.holder}</small>
-  <button class="lnk" type="button" data-copy="${p.bank.no}">${I.copy}<span>Sao chép số tài khoản</span></button></div></div>`;
-const frames = P.album.map((s, i) => {
-  const ar = ['3/4', '1/1', '4/5', '2/3', '4/3', '3/4', '4/5', '1/1'][i % 8];
-  const k = [.94, .72, 1, .8, .66, .96, .84, .7][i % 8], rr = [-1.8, 1.2, -.8, 1.9, -1.4, .9, -1.9, 1.3][i % 8];
-  const [aw, ah] = ar.split('/').map(Number), H = 480;
-  return `<div class="fr" style="--ar:${ar};--k:${k};--rr:${rr}deg" data-i="${i}"><div class="print">${img(s, String(i + 1).padStart(2, '0'), Math.round(H * aw / ah), H, 'Ảnh cưới ' + (i + 1))}</div></div>`;
+/* ---------- 0. INTRO OVERLAY (CHUẨN HOA RUM TRẮNG) ---------- */
+const petalColors = ['#e3e6d4', '#6c7e54', '#a78555', '#ffffff'];
+const petalsHtml = Array.from({ length: 12 }, (_, i) => {
+  const left = (8 + (i * 7.8) % 86).toFixed(1), sz = (12 + (i * 3.1) % 10).toFixed(1);
+  const sway = ((i % 2 ? 1 : -1) * (8 + (i * 5) % 18)).toFixed(1);
+  const dur = (18 + (i * 2.3) % 8).toFixed(1), del = (-((i * 2.7) % 16)).toFixed(1);
+  return `<div class="petal" style="left:${left}%;color:${petalColors[i % 4]};font-size:${sz}px;--sway:${sway}px;--dur:${dur}s;--del:${del}s">${PETAL_SVG}</div>`;
 }).join('');
 
-intro.innerHTML = `<div class="ie">
-  <div class="top"><span class="xs">Save the date</span><span class="disp">${g.short}</span><span class="disp">&amp;</span><span class="disp">${b.short}</span><div class="d">01.01.2027</div></div>
-  <div class="env" id="env" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
-    <div class="body"></div><div class="card"><span>the wedding day</span></div><div class="pk"></div><div class="flap"></div>
-    <svg class="lines" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M0 0L150 116L300 0M0 200L115 100M300 200L185 100"/></svg>
-    <div class="seal"></div></div>
-  <div class="bot">Trân trọng kính mời: <b id="gname"></b></div></div>`;
-$('#gname').textContent = GUEST;
-
-stage.innerHTML = `
-<section class="scene s-hero" id="sec-hero" data-s="hero">
-  <div class="vdate a-grow" style="--d:200ms"><span>01</span><i></i><span>01</span><i></i><span>27</span></div>
-  <div class="print hp a-clip-r" data-px="-26" style="--d:350ms">${img(P.hero, 'HERO', 640, 800, 'Ảnh cưới Hoài Nam và Lệ Hằng')}</div>
-  <div class="wd a-fade" style="--d:1500ms">the wedding day</div>
-  <h1 class="names"><span class="disp" id="n1">${g.short}</span><span class="amp a-fade" style="--d:1100ms">&amp;</span><span class="disp" id="n2">${b.short}</span></h1>
-  <p class="quote it a-fade" style="--d:1600ms">“${CONFIG.quote}”</p>
-</section>
-<section class="scene s-invite" id="sec-invite" data-s="invite">
-  <p class="xs a-wipe">Trân trọng báo tin</p>
-  <h2 class="disp a-wipe" style="--d:150ms">${F.gai.title}<br>${F.trai.title}</h2>
-  <p class="sl a-wipe" style="--d:300ms">của con chúng tôi</p>
-  <div class="dots a-wipe" style="--d:400ms"></div>
-  <div class="fam a-wipe" style="--d:500ms">${fam('gai')}<hr>${fam('trai')}</div>
-</section>
-<section class="scene s-couple" id="sec-couple" data-s="couple">
-  <div class="cp cp-b"><div class="print a-clip-l" data-px="18" style="--d:100ms">${img(P.bride, 'CÔ DÂU', 480, 600, 'Cô dâu ' + b.last)}</div>
-    <div class="tx a-l" style="--d:350ms"><span class="xs">Cô dâu</span><span class="disp">${b.first}</span><span class="disp">${b.last}</span><span class="it">(${b.rank})</span></div></div>
-  <div class="cp cp-g"><div class="print a-clip-r" data-px="-18" style="--d:250ms">${img(P.groom, 'CHÚ RỂ', 480, 600, 'Chú rể ' + g.last)}</div>
-    <div class="tx a-r" style="--d:500ms"><span class="xs">Chú rể</span><span class="disp">${g.first}</span><span class="disp">${g.last}</span><span class="it">(${g.rank})</span></div></div>
-</section>
-<section class="scene s-count" id="sec-count" data-s="count">
-  <p class="xs a-track">Save the Date</p>
-  ${buildCalendar()}
-  <div class="cd a-pop" id="cd" style="--d:300ms"><div><b data-k="d">00</b><span class="xs">Ngày</span></div><div><b data-k="h">00</b><span class="xs">Giờ</span></div><div><b data-k="m">00</b><span class="xs">Phút</span></div><div><b data-k="s">00</b><span class="xs">Giây</span></div></div>
-</section>
-<section class="scene s-ev" id="sec-ev" data-s="ev">
-  <p class="xs a-track">Thời gian &amp; địa điểm</p>
-  <p class="dateline a-wipe" style="--d:200ms">${CONFIG.weekday} · ${CONFIG.dateText}<br><span class="it">${CONFIG.lunar}</span></p>
-  ${W ? '' : `<div class="tabs a-wipe" role="tablist" style="--d:300ms"><button class="xs" role="tab" aria-selected="true" data-tab="gai">${F.gai.label}</button><button class="xs" role="tab" aria-selected="false" data-tab="trai">${F.trai.label}</button></div>`}
-  <div class="a-wipe" style="--d:400ms" id="evs">${W ? panel(W) : panel('gai') + panel('trai')}</div>
-  <p class="thanks-line a-fade" style="--d:900ms">Sự hiện diện của Quý Khách là niềm vinh hạnh cho gia đình chúng tôi</p>
-</section>
-<section class="scene s-album" id="sec-album" data-s="album">
-  <div class="hd"><p class="xs a-track">Album hình cưới</p><h2 class="disp a-wipe" style="--d:150ms">Khoảnh khắc</h2></div>
-  <div class="collage a-wipe" style="--d:220ms">
-    <div class="print c-big" data-i="0">${img(P.album[0], '01', 480, 640, 'Ảnh cưới 1')}</div>
-    <div class="c-col">
-      <div class="print c-sm" data-i="1">${img(P.album[1], '02', 360, 450, 'Ảnh cưới 2')}</div>
-      <div class="print c-sm" data-i="2">${img(P.album[2], '03', 360, 360, 'Ảnh cưới 3')}</div>
+intro.innerHTML = `<div class="ambient-layer" aria-hidden="true">${petalsHtml}</div>
+<div class="intro-wrap" id="introWrap">
+  <div class="seal-ring" aria-hidden="true"></div>
+  <button type="button" class="wax-seal" id="waxSeal" aria-label="Mở thiệp">${HEART_SOLID}</button>
+  <div class="intro-card">
+    <div class="bg-lily tl" aria-hidden="true">${CALLA}</div>
+    <div class="bg-lily br" aria-hidden="true">${CALLA}</div>
+    <div class="intro-inner">
+      <h1 class="intro-names">${firstP.short}<span class="amp">&amp;</span>${secondP.short}</h1>
+      <div class="fleur-div"><i></i><span>❦</span><i></i></div>
+      <div class="intro-date">${CONFIG.dateLong}</div>
+      <div class="intro-invite">Thân Mời${GUEST ? `<b>${GUEST}</b>` : ''}</div>
+      <button type="button" class="open-cta" id="openBtn">Mở thiệp</button>
     </div>
   </div>
-  <div class="sw a-slide" style="--d:350ms"><i class="holes t"></i><div class="strip" id="strip">${frames}</div><i class="holes b"></i></div>
-  <div class="hint a-draw" style="--d:500ms"><span class="xs">Kéo ngang · Chạm để phóng to</span><i></i><span class="xs">01 — 08</span></div>
+</div>`;
+
+/* ---------- DỰNG LỊCH THÁNG 01 / 2027 ---------- */
+function buildCalendar() {
+  const [Y, M, D] = CONFIG.ymd;
+  const firstDow = (new Date(Y, M - 1, 1).getDay() + 6) % 7;
+  const days = new Date(Y, M, 0).getDate();
+  const hdr = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(w => `<i>${w}</i>`).join('');
+  let cells = '';
+  for (let k = 0; k < firstDow; k++) cells += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    cells += d === D ? `<span class="mark">${HEART_SOLID}${d}</span>` : `<span>${d}</span>`;
+  }
+  return `<div class="cal-box clw-reveal"><div class="cal-title">Tháng ${M} / ${Y}</div><div class="cal-grid">${hdr}${cells}</div></div>`;
+}
+
+/* ---------- DỰNG TOÀN BỘ NỘI DUNG TỪ A-Z GIỐNG CALLA-PREVIEW ---------- */
+const evOf = s => E[s];
+function partyBlockHtml(s) {
+  const ev = evOf(s);
+  return `
+    <p class="time-weekday">TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:</p>
+    <p class="time-weekday" style="color:var(--olive);font-weight:500">${ev.partyTime} &nbsp;·&nbsp; ${CONFIG.weekday}</p>
+    <div class="big-date"><span class="d-num">${String(CONFIG.ymd[2]).padStart(2, '0')}</span><i class="d-sep"></i><span class="d-my">Tháng ${String(CONFIG.ymd[1]).padStart(2, '0')}<br>${CONFIG.ymd[0]}</span></div>
+    <p class="lunar-txt">(${CONFIG.lunar})</p>
+    <p class="cd-inline-lbl">CÙNG ĐẾM NGƯỢC</p>
+    <p class="cd-inline" id="cdInline">0 ngày 0 giờ 0 phút 0 giây</p>
+    <div class="sub-times">
+      <div><span>Đón khách</span><b>${ev.welcomeTime}</b></div>
+      <div><span>Khai tiệc</span><b>${ev.partyTime}</b></div>
+    </div>`;
+}
+function mapBlockHtml(s) {
+  const ev = evOf(s);
+  return `
+    <p class="map-venue">${ev.venue}</p>
+    <p class="map-addr">${ev.addr}</p>
+    <div class="map-frame"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${ev.mapEmbed}" title="Bản đồ ${ev.venue}"></iframe></div>
+    <a class="dir-link" href="${ev.mapUrl}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Chỉ đường
+    </a>`;
+}
+
+const cfCards = CONFIG.photos.map((_, i) =>
+  `<div class="cf-card" data-idx="${i}"><canvas aria-label="Ảnh cưới ${i + 1}"></canvas></div>`
+).join('');
+const cfDots = CONFIG.photos.map((_, i) =>
+  `<button type="button" data-dot="${i}" aria-label="Ảnh ${i + 1}"></button>`
+).join('');
+const tlHtml = CONFIG.timeline.map(item =>
+  `<div class="tl-row clw-reveal"><div class="tl-time">${item.time}</div><div class="tl-dot"></div><div class="tl-label">${item.title}</div></div>`
+).join('');
+
+stage.innerHTML = `
+<!-- 1. TOP WATERCOLOR HEADER -->
+<section class="sec s-top">
+  <div class="side-lily tr" aria-hidden="true">${CALLA}</div>
+  <p class="save-lbl clw-reveal">SAVE THE DATE</p>
+  <div class="top-names clw-reveal">
+    <span class="n-groom">${firstP.short}</span>
+    <span class="n-amp">&amp;</span>
+    <span class="n-bride">${secondP.short}</span>
+  </div>
 </section>
-<section class="scene s-gift" id="sec-gift" data-s="gift">
-  <div><p class="xs a-track">Gửi lời chúc phúc</p><h2 class="disp a-wipe" style="--d:150ms">Hộp mừng cưới</h2></div>
-  ${gift(g, 'Chú rể', 1)}${gift(b, 'Cô dâu', 2)}
+
+<!-- 2. THÔNG TIN LỄ CƯỚI -->
+<section class="sec">
+  <div class="side-lily ml" aria-hidden="true">${CALLA}</div>
+  <h2 class="sec-title clw-reveal">THÔNG TIN LỄ CƯỚI</h2>
+  <div class="parents clw-reveal">
+    <div class="pcol"><span class="lbl">Ông Bà (${F.gai.label})</span><b>${F.gai.father}</b><b>${F.gai.mother}</b><span class="ad">${F.gai.addr}</span></div>
+    <hr>
+    <div class="pcol"><span class="lbl">Ông Bà (${F.trai.label})</span><b>${F.trai.father}</b><b>${F.trai.mother}</b><span class="ad">${F.trai.addr}</span></div>
+  </div>
+  <p class="announce clw-reveal">Trân trọng báo tin<br><strong>${W ? F[W].title : `${F.gai.title} &amp; ${F.trai.title}`}</strong> của con chúng tôi</p>
+  <div class="couple-serif clw-reveal">
+    <span class="fn">${firstP.full}</span>
+    <span class="amp">&amp;</span>
+    <span class="fn">${secondP.full}</span>
+  </div>
+  <p class="ceremony-sub clw-reveal">${W ? F[W].title : 'Lễ Vu Quy · Lễ Tân Hôn'}</p>
+  <p class="ceremony-venue clw-reveal" id="ceremonyVenue">${W ? evOf(W).ceremonyVenue : `${E.gai.ceremonyVenue} (08:00) · ${E.trai.ceremonyVenue} (09:00)`}</p>
+  <p class="time-weekday clw-reveal">VÀO LÚC ${W ? evOf(W).ceremonyTime : '08:00 — 09:00'} &nbsp;·&nbsp; ${CONFIG.weekday}</p>
+  <div class="big-date clw-reveal"><span class="d-num">${String(CONFIG.ymd[2]).padStart(2, '0')}</span><i class="d-sep"></i><span class="d-my">Tháng ${String(CONFIG.ymd[1]).padStart(2, '0')}<br>${CONFIG.ymd[0]}</span></div>
+  <p class="lunar-txt clw-reveal">(${CONFIG.lunar})</p>
 </section>
-<section class="scene s-rsvp" id="sec-rsvp" data-s="rsvp">
-  <div><p class="xs a-track">Xác nhận tham dự &amp; Sổ lưu bút</p><h2 class="disp a-wipe" style="--d:150ms">Lời hồi đáp</h2></div>
-  <form id="rsvp" class="a-wipe" style="--d:300ms;display:flex;flex-direction:column;gap:20px" novalidate>
-    <label class="fld"><span>Họ và tên</span><input name="name" required maxlength="60" autocomplete="name"></label>
-    <div class="two"><label class="fld"><span>Số người</span><select name="n">${[1, 2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('')}</select></label>
-      <fieldset class="seg"><legend>Tham dự bên</legend>
-        <label><input type="radio" name="side" value="Nhà Trai" ${W === 'trai' ? 'checked' : ''}><span>Nhà Trai</span></label>
-        <label><input type="radio" name="side" value="Nhà Gái" ${W === 'gai' ? 'checked' : ''}><span>Nhà Gái</span></label></fieldset></div>
-    <label class="fld"><span>Lời chúc gửi cô dâu chú rể</span><textarea name="wish" rows="2" maxlength="300"></textarea></label>
-    <button class="btn" type="submit">Gửi xác nhận &amp; Lời chúc</button><p class="msg" role="status"></p>
+
+<!-- 3. ALBUM ẢNH (3D COVERFLOW CAROUSEL) -->
+<section class="sec s-album" id="sec-album">
+  <h2 class="sec-title clw-reveal">ALBUM ẢNH</h2>
+  <div class="cf-stage clw-reveal" id="cfStage">${cfCards}</div>
+  <div class="cf-dots" id="cfDots">${cfDots}</div>
+</section>
+
+<!-- 4. THÔNG TIN TIỆC CƯỚI + ĐẾM NGƯỢC + LỊCH THÁNG -->
+<section class="sec" id="sec-party">
+  <div class="side-lily mr" aria-hidden="true">${CALLA}</div>
+  <h2 class="sec-title clw-reveal">THÔNG TIN TIỆC CƯỚI</h2>
+  ${W ? '' : `<div class="tabs clw-reveal" role="tablist"><button role="tab" aria-selected="true" data-side="gai">Nhà Gái</button><button role="tab" aria-selected="false" data-side="trai">Nhà Trai</button></div>`}
+  <div id="partyBlock" class="clw-reveal">${partyBlockHtml(activeSide)}</div>
+  ${buildCalendar()}
+  <button type="button" class="ics-link clw-reveal" id="icsBtn">Thêm vào lịch</button><br>
+  <a href="#sec-guestbook" class="rsvp-cta clw-reveal">Xác nhận tham dự</a>
+</section>
+
+<!-- 5. ĐỊA ĐIỂM + BẢN ĐỒ GOOGLE MAPS NHÚNG -->
+<section class="sec" id="sec-map">
+  <h2 class="sec-title clw-reveal">TIỆC CƯỚI SẼ TỔ CHỨC TẠI</h2>
+  <div id="mapBlock" class="clw-reveal">${mapBlockHtml(activeSide)}</div>
+</section>
+
+<!-- 6. DRESS CODE -->
+<section class="sec">
+  <h2 class="sec-title clw-reveal">DRESS CODE</h2>
+  <p class="dress-sub clw-reveal">Trang phục dự tiệc</p>
+  <div class="swatches clw-reveal">${CONFIG.dressCode.map(c => `<span class="swatch" style="background:${c}"></span>`).join('')}</div>
+</section>
+
+<!-- 7. LỊCH TRÌNH NGÀY CƯỚI -->
+<section class="sec">
+  <div class="side-lily ml" aria-hidden="true">${CALLA}</div>
+  <h2 class="sec-title clw-reveal">LỊCH TRÌNH NGÀY CƯỚI</h2>
+  <div class="tl">${tlHtml}</div>
+</section>
+
+<!-- 8. SỔ LƯU BÚT & XÁC NHẬN THAM DỰ -->
+<section class="sec" id="sec-guestbook">
+  <h2 class="sec-title clw-reveal">SỔ LƯU BÚT</h2>
+  <form class="gb-form clw-reveal" id="gbForm" novalidate>
+    <input class="gb-in" name="name" placeholder="Nhập tên*" required maxlength="60" value="${GUEST}">
+    <div class="gb-row">
+      <select class="gb-sel" name="side">
+        <option value="Nhà Gái"${W === 'gai' ? ' selected' : ''}>Tham dự Nhà Gái</option>
+        <option value="Nhà Trai"${W === 'trai' ? ' selected' : ''}>Tham dự Nhà Trai</option>
+      </select>
+      <select class="gb-sel" name="n">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n} khách</option>`).join('')}</select>
+    </div>
+    <textarea class="gb-in" name="wish" rows="3" placeholder="Nhập lời chúc*" maxlength="300"></textarea>
+    <div class="gb-foot">
+      <span class="gb-msg" id="gbMsg"></span>
+      <button type="submit" class="gb-btn" id="gbBtn">Gửi lời chúc</button>
+    </div>
   </form>
-  <div class="wlist a-fade" id="wlist" style="--d:450ms"></div>
+  <div class="wishes clw-reveal" id="wishesList"></div>
 </section>
-<section class="scene s-end" data-s="end">
-  <h2 class="disp a-fade">Xin chân<br>thành cảm ơn</h2>
-  <p class="sm it a-fade" style="--d:600ms">Cảm ơn Quý Khách đã dành tình cảm<br>và lời chúc cho ngày vui của chúng tôi.</p>
-  <p class="xs ft a-fade" style="--d:1200ms">Hoài Nam &amp; Lệ Hằng, 01.01.2027</p>
+
+<!-- 9. HỘP QUÀ MỪNG (2 PHONG BÌ HOA RUM) -->
+<section class="sec" id="sec-gift">
+  <div class="side-lily mr" aria-hidden="true">${CALLA}</div>
+  <h2 class="sec-title clw-reveal">HỘP QUÀ MỪNG</h2>
+  <div class="gift-env-wrap clw-reveal" id="openGift" role="button" tabindex="0" aria-label="Nhấn để mở hộp quà mừng">
+    <div class="gift-env e1"><div class="flap-v"></div>${CALLA}</div>
+    <div class="gift-env e2"><div class="flap-v"></div>${CALLA}</div>
+  </div>
+  <p class="gift-hint clw-reveal">Nhấn để mở</p>
+  <p class="footer-thanks clw-reveal">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!</p>
+  <p class="footer-copy">${firstP.short} &amp; ${secondP.short} · 01.01.2027</p>
 </section>`;
 
-/* Thanh nổi dưới đáy & bong bóng lời chúc kiểu CineLove */
-const barrage = document.createElement('div');
-barrage.className = 'barrage'; barrage.id = 'barrage';
-const dock = document.createElement('nav');
-dock.className = 'dock'; dock.setAttribute('aria-label', 'Lối tắt');
-dock.innerHTML = `<a href="#sec-ev">Sự kiện</a><a href="#sec-album">Album</a><a href="#sec-gift">Mừng cưới</a><a href="#sec-rsvp">Lời chúc</a><button type="button" class="ht" id="heartBtn" aria-label="Thả tim">${I.heart}</button>`;
-frame.append(barrage, dock);
-
-split($('#n1'), 400); split($('#n2'), 800);
-hydrate(stage);
-
-/* ---------- tab sự kiện ---------- */
-$$('[data-tab]').forEach(t => t.addEventListener('click', () => {
-  $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === t));
-  $$('.ev').forEach(p => { p.hidden = p.dataset.side !== t.dataset.tab; });
+/* ---------- TAB NHÀ GÁI / NHÀ TRAI ---------- */
+$$('[data-side]').forEach(btn => btn.addEventListener('click', () => {
+  activeSide = btn.dataset.side;
+  $$('[data-side]').forEach(x => x.setAttribute('aria-selected', x === btn));
+  $('#partyBlock').innerHTML = partyBlockHtml(activeSide);
+  $('#mapBlock').innerHTML = mapBlockHtml(activeSide);
+  tick();
 }));
 
-/* ---------- .ics ---------- */
-function ics(side, key, label) {
-  const ev = E[side][key], [h, m] = ev.time.split(':').map(Number), [Y, M, D] = CONFIG.ymd;
-  const s = new Date(Date.UTC(Y, M - 1, D, h - 7, m)), e = new Date(+s + (key === 'party' ? 3 : 2) * 36e5);
-  const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  const esc = t => t.replace(/[,;]/g, '\\$&');
-  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thiep cuoi//VI', 'BEGIN:VEVENT',
-    `UID:${f(s)}-${side}-${key}@thiep`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(s)}`, `DTEND:${f(e)}`,
-    `SUMMARY:${esc(`${label} — ${g.short} & ${b.short}`)}`, `LOCATION:${esc(ev.venue + ', ' + ev.addr)}`,
-    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
-  a.download = `thiep-cuoi-${side}-${key}.ics`; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-}
-stage.addEventListener('click', e => {
-  const c = e.target.closest('[data-ics]');
-  if (c) { const [side, key] = c.dataset.ev.split('.'); ics(side, key, c.dataset.k); return; }
-  const cp = e.target.closest('[data-copy]');
-  if (cp) {
-    const v = cp.dataset.copy, s = $('span', cp), old = s.textContent;
-    const done = () => { s.textContent = 'Đã sao chép'; setTimeout(() => (s.textContent = old), 1800); };
-    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(done).catch(() => {
-      const t = document.createElement('textarea'); t.value = v; t.style.cssText = 'position:fixed;opacity:0';
-      document.body.append(t); t.select(); try { document.execCommand('copy'); done(); } catch { /* bỏ qua */ } t.remove();
-    });
-  }
-});
-
-/* ---------- đếm ngược (số lật) ---------- */
-const target = new Date(CONFIG.date).getTime(), cd = {};
-$$('#cd b').forEach(n => (cd[n.dataset.k] = n));
+/* ---------- ĐẾM NGƯỢC 1 DÒNG ---------- */
+const targetMs = new Date(CONFIG.date).getTime();
 function tick() {
-  let d = Math.max(0, target - Date.now());
-  const v = { d: Math.floor(d / 864e5), h: Math.floor(d % 864e5 / 36e5), m: Math.floor(d % 36e5 / 6e4), s: Math.floor(d % 6e4 / 1e3) };
-  for (const k in v) {
-    const t = String(v[k]).padStart(2, '0');
-    if (cd[k].textContent !== t) { cd[k].textContent = t; if (!RM) { cd[k].classList.remove('flip'); void cd[k].offsetWidth; cd[k].classList.add('flip'); } }
-  }
+  const el = $('#cdInline'); if (!el) return;
+  const diff = Math.max(0, targetMs - Date.now());
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5);
+  const m = Math.floor(diff % 36e5 / 6e4), s = Math.floor(diff % 6e4 / 1e3);
+  el.textContent = `${d} ngày ${h} giờ ${m} phút ${s} giây`;
 }
 tick(); setInterval(tick, 1000);
 
-/* ---------- album: collage + kéo ngang có quán tính + lightbox ---------- */
-const strip = $('#strip'), srcs = () => $$('#strip img').map(i => i.currentSrc || i.src);
-let drag = null, moved = 0, glide = 0;
-strip.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse') return;
-  cancelAnimationFrame(glide);
-  drag = { x: e.clientX, l: strip.scrollLeft, v: 0, t: performance.now(), lx: e.clientX }; moved = 0;
-  strip.setPointerCapture(e.pointerId); strip.classList.add('drag');
+/* ---------- THÊM VÀO LỊCH (.ICS) ---------- */
+$('#icsBtn').addEventListener('click', () => {
+  const ev = evOf(activeSide), [hh, mm] = ev.partyTime.split(':').map(Number), [Y, M, D] = CONFIG.ymd;
+  const s = new Date(Date.UTC(Y, M - 1, D, hh - 7, mm)), e = new Date(+s + 3 * 36e5);
+  const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thiep cuoi//VI', 'BEGIN:VEVENT',
+    `UID:${f(s)}-${activeSide}@thiep`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(s)}`, `DTEND:${f(e)}`,
+    `SUMMARY:Tiệc cưới ${g.short} & ${b.short} (${F[activeSide].label})`, `LOCATION:${ev.venue}, ${ev.addr}`,
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
+  a.download = `thiep-cuoi-${activeSide}.ics`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
-strip.addEventListener('pointermove', e => {
-  if (!drag) return;
-  const now = performance.now(), dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx));
-  drag.v = (drag.lx - e.clientX) / Math.max(1, now - drag.t); drag.lx = e.clientX; drag.t = now;
-  strip.scrollLeft = drag.l - dx;
-});
-const endDrag = () => {
-  if (!drag) return;
-  let v = drag.v * 16; drag = null; strip.classList.remove('drag');
-  const step = () => { strip.scrollLeft += v; v *= .94; if (Math.abs(v) > .3) glide = requestAnimationFrame(step); };
-  step();
-};
-strip.addEventListener('pointerup', endDrag); strip.addEventListener('pointercancel', endDrag);
-strip.addEventListener('click', e => {
-  const f = e.target.closest('.fr');
-  if (f && moved < 6) openLb(+f.dataset.i);
-});
-$$('.collage [data-i]').forEach(el => el.addEventListener('click', () => openLb(+el.dataset.i)));
 
+/* ---------- 3D COVERFLOW CAROUSEL + LIGHTBOX ---------- */
+let cfIdx = 0, cfStartX = 0;
+const cfCardsEl = $$('.cf-card'), cfDotsEl = $$('[data-dot]'), totalP = CONFIG.photos.length;
+function updateCoverflow() {
+  cfCardsEl.forEach((el, i) => {
+    let diff = i - cfIdx;
+    if (diff > totalP / 2) diff -= totalP;
+    if (diff < -totalP / 2) diff += totalP;
+    el.dataset.pos = Math.abs(diff) <= 2 ? String(diff) : 'hide';
+  });
+  cfDotsEl.forEach((d, i) => d.classList.toggle('on', i === cfIdx));
+}
+const cfGo = i => { cfIdx = (i + totalP) % totalP; updateCoverflow(); };
+cfCardsEl.forEach((el, i) => el.addEventListener('click', () => {
+  if (i === cfIdx) openLb(i); else cfGo(i);
+}));
+cfDotsEl.forEach((d, i) => d.addEventListener('click', () => cfGo(i)));
+const cfStage = $('#cfStage');
+cfStage.addEventListener('pointerdown', e => { cfStartX = e.clientX; });
+cfStage.addEventListener('pointerup', e => {
+  const dx = e.clientX - cfStartX;
+  if (Math.abs(dx) > 40) cfGo(cfIdx + (dx < 0 ? 1 : -1));
+});
+updateCoverflow();
+/* Giải mã & vẽ ảnh lên từng canvas của Coverflow */
+cfCardsEl.forEach((el, i) => paintCanvas(CONFIG.photos[i], $('canvas', el), 'cover'));
+setInterval(() => { if (!document.hidden && $('#lb').hidden) cfGo(cfIdx + 1); }, 4500);
+
+/* Lightbox (vẽ lên canvas chống lưu trực tiếp) */
 const lbEl = $('#lb');
-lbEl.innerHTML = `<button class="x" aria-label="Đóng">${I.close}</button><button class="nv pv" aria-label="Ảnh trước">${I.left}</button><button class="nv nx" aria-label="Ảnh sau">${I.right}</button><img alt=""><p class="n xs"></p>`;
-const lbImg = $('img', lbEl), lb = { i: 0, s: 1, x: 0, y: 0, p: new Map(), d0: 0, s0: 1, sx: 0, tap: 0 };
-const lbApply = () => { lbImg.style.transform = `translate3d(${lb.x}px,${lb.y}px,0) scale(${lb.s})`; };
+lbEl.innerHTML = `<button class="x" aria-label="Đóng"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+<button class="nv pv" aria-label="Trước"><svg viewBox="0 0 16 16"><path d="M10 2L4 8l6 6"/></svg></button>
+<button class="nv nx" aria-label="Sau"><svg viewBox="0 0 16 16"><path d="M6 2l6 6-6 6"/></svg></button>
+<canvas id="lbCanvas"></canvas><p class="n"></p>`;
+const lbCv = $('#lbCanvas'); let lbI = 0, lbSx = 0;
 function lbShow(i) {
-  const a = srcs(); lb.i = (i + a.length) % a.length; lb.s = 1; lb.x = lb.y = 0; lbApply();
-  lbImg.src = a[lb.i]; lbImg.alt = 'Ảnh cưới ' + (lb.i + 1);
-  $('.n', lbEl).textContent = `${String(lb.i + 1).padStart(2, '0')} / ${String(a.length).padStart(2, '0')}`;
+  lbI = (i + totalP) % totalP;
+  paintCanvas(CONFIG.photos[lbI], lbCv, 'contain');
+  $('.n', lbEl).textContent = `${String(lbI + 1).padStart(2, '0')} / ${String(totalP).padStart(2, '0')}`;
 }
 function openLb(i) { lbEl.hidden = false; lbShow(i); }
-const closeLb = () => { lbEl.hidden = true; };
-$('.x', lbEl).onclick = closeLb; $('.pv', lbEl).onclick = () => lbShow(lb.i - 1); $('.nx', lbEl).onclick = () => lbShow(lb.i + 1);
-const dist = () => { const [a, c] = [...lb.p.values()]; return Math.hypot(a.x - c.x, a.y - c.y); };
-lbEl.addEventListener('pointerdown', e => {
-  if (e.target.closest('button')) return;
-  lbEl.setPointerCapture(e.pointerId); lb.p.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (lb.p.size === 2) { lb.d0 = dist(); lb.s0 = lb.s; } else lb.sx = e.clientX;
-});
-lbEl.addEventListener('pointermove', e => {
-  const p = lb.p.get(e.pointerId); if (!p) return;
-  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  if (lb.p.size === 2) lb.s = Math.min(4, Math.max(1, lb.s0 * dist() / lb.d0));
-  else if (lb.s > 1) { lb.x += dx; lb.y += dy; }
-  lbApply();
-});
-const lbUp = e => {
-  const single = lb.p.size === 1; lb.p.delete(e.pointerId);
-  if (!single) return;
-  const dx = e.clientX - lb.sx, now = Date.now();
-  if (Math.abs(dx) < 8) {
-    if (now - lb.tap < 320) { lb.s = lb.s > 1 ? 1 : 2.2; lb.x = lb.y = 0; lbApply(); lb.tap = 0; } else lb.tap = now;
-  } else if (lb.s === 1 && Math.abs(dx) > 55) lbShow(lb.i + (dx < 0 ? 1 : -1));
-};
-lbEl.addEventListener('pointerup', lbUp); lbEl.addEventListener('pointercancel', e => lb.p.delete(e.pointerId));
-lbEl.addEventListener('wheel', e => { e.preventDefault(); lb.s = Math.min(4, Math.max(1, lb.s - e.deltaY * .002)); if (lb.s === 1) lb.x = lb.y = 0; lbApply(); }, { passive: false });
-addEventListener('keydown', e => {
-  if (lbEl.hidden) return;
-  if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowRight') lbShow(lb.i + 1); else if (e.key === 'ArrowLeft') lbShow(lb.i - 1);
-});
+$('.x', lbEl).onclick = () => { lbEl.hidden = true; };
+$('.pv', lbEl).onclick = () => lbShow(lbI - 1);
+$('.nx', lbEl).onclick = () => lbShow(lbI + 1);
+lbEl.addEventListener('pointerdown', e => { if (!e.target.closest('button')) lbSx = e.clientX; });
+lbEl.addEventListener('pointerup', e => { const dx = e.clientX - lbSx; if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1)); });
+addEventListener('keydown', e => { if (lbEl.hidden) return; if (e.key === 'Escape') lbEl.hidden = true; if (e.key === 'ArrowRight') lbShow(lbI + 1); if (e.key === 'ArrowLeft') lbShow(lbI - 1); });
 
-/* ---------- Sổ lưu bút + Bong bóng lời chúc CineLove + RSVP ---------- */
-const wlist = $('#wlist'), wishes = [...(CONFIG.wishes || [])];
-try {
-  const saved = JSON.parse(store.get('wishes-list') || '[]');
-  if (Array.isArray(saved)) wishes.unshift(...saved);
-} catch { /* bỏ qua */ }
+/* ---------- HỘP QUÀ MỪNG MODAL (VIETQR) ---------- */
+const giftModal = $('#giftModal');
+const qrUrl = p => p.bank.qr || `https://img.vietqr.io/image/${p.bank.bankId}-${p.bank.no}-compact2.png?accountName=${encodeURIComponent(p.bank.holder)}&addInfo=${encodeURIComponent('Mung cuoi ' + p.short)}`;
+function renderGiftModal(side) {
+  const p = side === 'groom' ? g : b;
+  giftModal.innerHTML = `<div class="modal-card">
+    <button class="modal-x" id="closeGift" aria-label="Đóng"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <h3 class="sec-title" style="margin-bottom:12px">HỘP QUÀ MỪNG</h3>
+    <div class="tabs" style="margin-bottom:8px">
+      <button aria-selected="${side === 'groom'}" data-gm="groom">Chú Rể</button>
+      <button aria-selected="${side === 'bride'}" data-gm="bride">Cô Dâu</button>
+    </div>
+    <div class="qr-wrap"><img src="${qrUrl(p)}" alt="Mã VietQR ${p.short}"></div>
+    <div class="qr-no">${p.bank.no}</div>
+    <p class="qr-meta">${p.bank.name} · <strong>${p.bank.holder}</strong></p>
+    <button type="button" class="rsvp-cta" id="copyStk">Sao chép số tài khoản</button>
+  </div>`;
+  $('#closeGift').onclick = () => { giftModal.hidden = true; };
+  $$('[data-gm]', giftModal).forEach(x => x.onclick = () => renderGiftModal(x.dataset.gm));
+  $('#copyStk').onclick = () => {
+    navigator.clipboard?.writeText(p.bank.no).catch(() => {});
+    $('#copyStk').textContent = 'Đã sao chép!';
+    setTimeout(() => { if ($('#copyStk')) $('#copyStk').textContent = 'Sao chép số tài khoản'; }, 1800);
+  };
+}
+$('#openGift').onclick = () => { giftModal.hidden = false; renderGiftModal(activeSide === 'trai' ? 'groom' : 'bride'); };
+giftModal.addEventListener('click', e => { if (e.target === giftModal) giftModal.hidden = true; });
+
+/* ---------- SỔ LƯU BÚT & RSVP ---------- */
+const wishes = [...CONFIG.wishes];
+try { const saved = JSON.parse(store.get('clw-wishes') || '[]'); if (Array.isArray(saved)) wishes.unshift(...saved); } catch {}
 function renderWishes() {
-  wlist.innerHTML = wishes.map(w => `<div class="wi"><b></b><span></span></div>`).join('');
-  $$('.wi', wlist).forEach((el, idx) => {
-    $('b', el).textContent = wishes[idx].name;
-    $('span', el).textContent = wishes[idx].text;
+  $('#wishesList').innerHTML = wishes.map(w => `<div class="wcard"><div class="wcard-hd"><b></b><time></time></div><p></p></div>`).join('');
+  $$('.wcard', $('#wishesList')).forEach((el, i) => {
+    $('b', el).textContent = wishes[i].name;
+    $('time', el).textContent = wishes[i].time || '';
+    $('p', el).textContent = wishes[i].text;
   });
 }
 renderWishes();
 
-function pushBubble(w) {
-  if (RM || !w || !w.text) return;
-  const b = document.createElement('div'); b.className = 'bb';
-  const n = document.createElement('b'), s = document.createElement('span');
-  n.textContent = w.name + ':'; s.textContent = ' ' + w.text;
-  b.append(n, s); barrage.append(b);
-  while (barrage.children.length > 2) barrage.firstChild.remove();
-  setTimeout(() => b.remove(), 5200);
-}
-let bi = 0;
-function startBarrage() {
-  if (RM || !wishes.length) return;
-  setTimeout(() => pushBubble(wishes[bi++ % wishes.length]), 1200);
-  setInterval(() => { if (!document.hidden && wishes.length) pushBubble(wishes[bi++ % wishes.length]); }, 4800);
-}
-
-/* Nút thả tim bay */
-$('#heartBtn').addEventListener('click', () => {
-  if (RM) return;
-  const h = document.createElement('div'); h.className = 'fheart';
-  h.style.setProperty('--hx', ((Math.random() - .5) * 44).toFixed(0) + 'px');
-  h.innerHTML = I.heart; frame.append(h);
-  setTimeout(() => h.remove(), 1800);
-});
-
-const form = $('#rsvp'), msg = $('.msg', form);
-try { const d = JSON.parse(store.get('rsvp-draft') || '{}'); for (const k in d) { const el = form.elements[k]; if (el && !W) { if (el instanceof RadioNodeList) el.value = d[k]; else el.value = d[k]; } } } catch { /* bỏ qua */ }
-if (GUEST && !form.elements.name.value) form.elements.name.value = GUEST;
-if (store.get('rsvp-sent')) { msg.textContent = 'Bạn đã gửi xác nhận. Cảm ơn bạn!'; }
-form.addEventListener('input', () => {
-  const d = Object.fromEntries(new FormData(form)); store.set('rsvp-draft', JSON.stringify(d));
-});
-form.addEventListener('submit', async e => {
-  e.preventDefault(); msg.className = 'msg';
-  const d = Object.fromEntries(new FormData(form)); d.name = (d.name || '').trim(); d.wish = (d.wish || '').trim();
-  if (!d.name) { msg.className = 'msg err'; msg.textContent = 'Vui lòng nhập họ và tên.'; form.elements.name.focus(); return; }
-  if (!d.side) { msg.className = 'msg err'; msg.textContent = 'Vui lòng chọn tham dự bên Nhà Trai hay Nhà Gái.'; return; }
-  const btn = $('.btn', form); btn.disabled = true; btn.textContent = 'Đang gửi…'; msg.textContent = '';
+$('#gbForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#gbMsg'), btn = $('#gbBtn');
+  const d = Object.fromEntries(new FormData(f));
+  d.name = (d.name || '').trim(); d.wish = (d.wish || '').trim();
+  msg.className = 'gb-msg';
+  if (!d.name) { msg.className = 'gb-msg err'; msg.textContent = 'Vui lòng nhập tên của bạn.'; return; }
+  if (!d.wish) { msg.className = 'gb-msg err'; msg.textContent = 'Vui lòng nhập lời chúc.'; return; }
+  btn.disabled = true; btn.textContent = 'Đang gửi…';
   try {
     if (CONFIG.rsvpUrl) {
-      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
-      await fetch(CONFIG.rsvpUrl, { method: 'POST', mode: 'no-cors', signal: ctl.signal,
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...d, guest: GUEST, at: new Date().toISOString() }) });
-      clearTimeout(to);
-    } else await new Promise(r => setTimeout(r, 500));
-    if (d.wish) {
-      const item = { name: d.name, text: d.wish };
-      wishes.unshift(item); renderWishes(); pushBubble(item);
-      try {
-        const saved = JSON.parse(store.get('wishes-list') || '[]');
-        saved.unshift(item); store.set('wishes-list', JSON.stringify(saved.slice(0, 30)));
-      } catch { /* bỏ qua */ }
-    }
-    store.set('rsvp-sent', '1'); msg.textContent = 'Đã gửi. Xin cảm ơn bạn!';
-  } catch { msg.className = 'msg err'; msg.textContent = 'Chưa gửi được. Vui lòng thử lại.'; }
-  btn.disabled = false; btn.textContent = 'Gửi xác nhận & Lời chúc';
+      await fetch(CONFIG.rsvpUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...d, at: new Date().toISOString() }) });
+    } else await new Promise(r => setTimeout(r, 350));
+    const now = new Date();
+    const stamp = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+    const item = { name: d.name, time: stamp, text: d.wish };
+    wishes.unshift(item); renderWishes();
+    try { const s = JSON.parse(store.get('clw-wishes') || '[]'); s.unshift(item); store.set('clw-wishes', JSON.stringify(s.slice(0, 30))); } catch {}
+    f.elements.wish.value = '';
+    msg.textContent = 'Đã gửi lời chúc. Cảm ơn bạn!';
+  } catch { msg.className = 'gb-msg err'; msg.textContent = 'Chưa gửi được, vui lòng thử lại.'; }
+  btn.disabled = false; btn.textContent = 'Gửi lời chúc';
 });
 
-/* ---------- nhạc: playlist, crossfade 1.5s, nhớ bật/tắt; thiếu mp3 → piano tổng hợp WebAudio ---------- */
-const player = $('#player'), VOL = .8, FADE = 1500, LOOP = 40;
-player.innerHTML = `<svg class="disc" viewBox="0 0 26 26" fill="none" stroke="#7A5230" stroke-width=".8"><circle cx="13" cy="13" r="12"/><circle cx="13" cy="13" r="9" stroke-dasharray="1 2"/><circle cx="13" cy="13" r="5.5"/><circle cx="13" cy="13" r="1.6" fill="#7A5230"/></svg>
-<span class="ti" id="ti"></span><button aria-label="Bài trước" id="pv">${I.prev}</button><button aria-label="Phát/Tạm dừng" id="pp">${I.play}</button><button aria-label="Bài sau" id="nx">${I.next}</button>`;
-const M = { i: 0, t: null, want: store.get('music') !== 'off', playing: false, fails: 0, started: false, bad: {} };
-const ti = $('#ti'), pp = $('#pp'), NM = CONFIG.music.length;
-const ui = () => { player.classList.toggle('on', M.playing); pp.innerHTML = M.playing ? I.pause : I.play; ti.textContent = CONFIG.music[M.i].title; };
-
-/* 5 giai điệu piano chậm, mỗi đoạn 16 phách [midi, phách], 4 hợp âm (mỗi ô nhịp 4 phách) */
-const SONGS = [
-  { bpm: 66, m: [[76, 1.5], [74, .5], [72, 1], [67, 1], [69, 2], [67, 1], [64, 1], [65, 1.5], [64, .5], [62, 2], [64, 1], [62, 1], [60, 2]],
-    c: [[48, 55, 64], [45, 52, 60], [41, 48, 57], [43, 50, 59]] },
-  { bpm: 60, m: [[69, 2], [72, 1], [71, 1], [69, 2], [64, 2], [67, 1.5], [65, .5], [64, 2], [62, 1], [64, 1], [57, 2]],
-    c: [[45, 52, 60], [41, 48, 57], [38, 45, 53], [40, 47, 56]] },
-  { bpm: 72, m: [[79, 1], [78, 1], [74, 2], [76, 1], [74, 1], [71, 2], [72, 1], [71, 1], [69, 2], [71, 1], [67, 3]],
-    c: [[43, 50, 59], [40, 47, 55], [48, 55, 64], [50, 57, 66]] },
-  { bpm: 63, m: [[78, 2], [76, 1], [74, 1], [73, 2], [69, 2], [71, 1], [73, 1], [74, 2], [76, 1.5], [74, .5], [73, 2]],
-    c: [[38, 45, 54], [47, 54, 62], [43, 50, 59], [45, 52, 61]] },
-  { bpm: 58, m: [[72, 3], [69, 1], [70, 2], [67, 2], [69, 1], [72, 1], [74, 2], [72, 2], [69, 1], [67, 1], [65, 2]],
-    c: [[41, 48, 57], [38, 45, 53], [46, 53, 62], [48, 55, 64]] }
-];
-let AC = null, bus = null;
-function ctxEnsure() { /* chỉ gọi trong cử chỉ người dùng (go) */
-  if (AC) return AC;
-  try {
-    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-    const c = new C(), out = c.createGain(), cv = c.createConvolver(), wet = c.createGain(), dry = c.createGain();
-    out.gain.value = VOL; out.connect(c.destination);
-    const len = Math.floor(c.sampleRate * 2.4), ir = c.createBuffer(2, len, c.sampleRate);
-    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3); }
-    cv.buffer = ir; wet.gain.value = .35; dry.gain.value = .8; cv.connect(wet); wet.connect(out); dry.connect(out);
-    bus = c.createGain(); bus.connect(dry); bus.connect(cv); AC = c;
-  } catch { AC = null; }
-  return AC;
+/* ---------- NHẠC NỀN MP3 (TỰ PHÁT KHI MỞ THIỆP, FADE-IN ÊM, TẮT KHI ẨN TAB) ---------- */
+const player = $('#player');
+player.innerHTML = `<div class="eq" aria-hidden="true"><i></i><i></i><i></i></div>
+<button type="button" class="music-btn" id="mBtn" aria-label="Phát hoặc tạm dừng nhạc">${MUSIC_NOTE}</button>`;
+const audio = new Audio();
+audio.preload = 'auto';
+audio.loop = CONFIG.music.length === 1;
+let mIdx = 0, mPlaying = false, mStarted = false, mFadeRaf = 0;
+function fadeVol(to, ms) {
+  cancelAnimationFrame(mFadeRaf);
+  if (RM || !ms) { audio.volume = to; return; }
+  const from = audio.volume, t0 = performance.now();
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / ms);
+    audio.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+    if (k < 1) mFadeRaf = requestAnimationFrame(step);
+  })(t0);
 }
-function synth(i, onEnd) {
-  const c = AC; if (!c) return null;
-  try {
-    const S = SONGS[i % SONGS.length], bt = 60 / S.bpm, g = c.createGain(), oscs = [], t0 = c.currentTime + .1;
-    g.gain.value = 0; g.connect(bus);
-    const note = (m, t, d, v) => {
-      const f = 440 * Math.pow(2, (m - 69) / 12), L = Math.min(d * 1.5 + 2.5, 5), e = c.createGain();
-      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + .012); e.gain.exponentialRampToValueAtTime(.0001, t + L); e.connect(g);
-      [['sine', 1, 1], ['triangle', 2, .22], ['sine', 3, .07]].forEach(([ty, k, a]) => {
-        const o = c.createOscillator(), x = c.createGain(); o.type = ty; o.frequency.value = f * k; x.gain.value = a;
-        o.connect(x); x.connect(e); o.start(t); o.stop(t + L + .05); oscs.push(o);
-      });
-    };
-    for (let r = 0; r * 16 * bt < LOOP; r++) {
-      const b0 = t0 + r * 16 * bt;
-      S.c.forEach((ch, bar) => {
-        note(ch[0] - 12, b0 + bar * 4 * bt, 4 * bt, .12);
-        [0, 1, 2, 1].forEach((x, k) => note(ch[x], b0 + (bar * 4 + k) * bt, bt, .06));
-      });
-      let p = 0; S.m.forEach(([m, d]) => { if (b0 + p * bt - t0 < LOOP) note(m, b0 + p * bt, d * bt, .2); p += d; });
-    }
-    let tm = 0;
-    const T = {
-      dead: false,
-      fadeTo(l, ms, end) {
-        const n = c.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n);
-        if (RM || !ms) g.gain.setValueAtTime(l, n); else g.gain.linearRampToValueAtTime(l, n + ms / 1000);
-        if (end) setTimeout(end, RM ? 0 : ms);
-      },
-      play: () => c.resume(), pause: () => c.suspend(),
-      stop() { clearInterval(tm); oscs.forEach(o => { try { o.stop(); } catch { /* bỏ qua */ } }); try { g.disconnect(); } catch { /* bỏ qua */ } }
-    };
-    tm = setInterval(() => { if (c.currentTime - t0 >= LOOP - FADE / 1000) { clearInterval(tm); onEnd(); } }, 400);
-    return T;
-  } catch { return null; }
-}
-function mp3(src, onEnd, onErr) {
-  const a = new Audio(); a.preload = 'auto'; a.volume = 0; a.src = src;
-  a.addEventListener('timeupdate', () => { if (a.duration && a.duration - a.currentTime < FADE / 1000 + .1) onEnd(); });
-  a.addEventListener('ended', onEnd);
-  a.addEventListener('error', onErr);
-  let raf = 0;
-  return {
-    dead: false,
-    fadeTo(l, ms, end) {
-      cancelAnimationFrame(raf); const to = l * VOL, from = a.volume, t0 = performance.now();
-      if (RM || !ms) { a.volume = to; end && end(); return; }
-      (function f(t) { const k = Math.min(1, (t - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); k < 1 ? (raf = requestAnimationFrame(f)) : end && end(); })(t0);
-    },
-    play: () => a.play(), pause: () => a.pause(),
-    stop() { cancelAnimationFrame(raf); a.pause(); a.removeAttribute('src'); }
-  };
-}
-function go(i) {
-  ctxEnsure();
-  const old = M.t, k = (i + NM) % NM; M.i = k;
-  let t, nx = false;
-  const next = () => { if (M.t === t && !nx) { nx = true; go(k + 1); } };
-  const run = x => {
-    t = M.t = x; M.playing = true; ui();
-    Promise.resolve().then(() => x.play()).then(() => { M.fails = 0; x.fadeTo(1, FADE); })
-      .catch(e => { if (M.t === x && e && e.name === 'NotAllowedError') { M.playing = false; ui(); } });
-  };
-  const fail = () => { /* mp3 lỗi (404...) → dùng piano tổng hợp cho bài này */
-    M.bad[k] = 1; if (M.t !== t) return;
-    t.dead = true; const s = synth(k, next);
-    if (s) { t.stop(); run(s); }
-    else if (++M.fails >= NM) { M.playing = false; ti.textContent = 'Chưa có nhạc'; player.classList.remove('on'); pp.innerHTML = I.play; }
-    else go(k + 1);
-  };
-  if (old) old.fadeTo(0, FADE, () => old.stop());
-  const s = M.bad[k] && synth(k, next);
-  run(s || mp3(CONFIG.music[k].src, next, fail));
-}
-function setPlay(on, remember = true) {
-  if (remember) store.set('music', on ? 'on' : 'off');
-  M.want = on;
-  if (on) {
-    if (M.t && !M.t.dead) { M.playing = true; const t = M.t; Promise.resolve().then(() => t.play()).then(() => t.fadeTo(1, 500)).catch(() => {}); ui(); }
-    else go(M.i);
-  } else if (M.t) { M.playing = false; const t = M.t; t.fadeTo(0, 400, () => { if (!M.playing) t.pause(); }); ui(); }
-}
-pp.onclick = () => { if (!M.started) { M.started = true; go(M.i); store.set('music', 'on'); } else setPlay(!M.playing); };
-$('#pv').onclick = () => { M.started = true; go(M.i - 1); store.set('music', 'on'); };
-$('#nx').onclick = () => { M.started = true; go(M.i + 1); store.set('music', 'on'); };
-document.addEventListener('visibilitychange', () => {
-  const t = M.t; if (!t || t.dead) return;
-  if (document.hidden) { try { t.pause(); } catch { /* bỏ qua */ } }
-  else if (M.playing) Promise.resolve().then(() => t.play()).catch(() => {});
-});
-ui();
-
-/* ---------- đạo diễn: vào cảnh, tiến trình, parallax ---------- */
-const prog = $('#prog'), px = $$('[data-px]');
-function par() {
-  if (RM) return;
-  const vh = stage.clientHeight;
-  px.forEach(e => { const c = e.closest('.scene').getBoundingClientRect().top / vh; if (Math.abs(c) < 1.3) e.style.setProperty('--py', (c * parseFloat(e.dataset.px)).toFixed(1) + 'px'); });
-}
-let raf = 0;
-stage.addEventListener('scroll', () => {
-  if (raf) return;
-  raf = requestAnimationFrame(() => {
-    raf = 0; prog.style.transform = `scaleY(${stage.scrollTop / Math.max(1, stage.scrollHeight - stage.clientHeight)})`; par();
+function startMusic(idx = 0) {
+  if (!CONFIG.music.length) return;
+  mIdx = idx % CONFIG.music.length;
+  mStarted = true;
+  audio.src = encodeURI(CONFIG.music[mIdx].src);
+  audio.volume = 0;
+  audio.play().then(() => {
+    mPlaying = true;
+    player.classList.add('on');
+    fadeVol(0.85, 1200);
+  }).catch(() => {
+    mPlaying = false;
+    player.classList.remove('on');
   });
-}, { passive: true });
-function director() {
-  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { root: stage, threshold: .18 });
-  $$('.scene').forEach(s => io.observe(s));
-  par();
+}
+audio.addEventListener('ended', () => { if (CONFIG.music.length > 1) startMusic(mIdx + 1); });
+$('#mBtn').onclick = () => {
+  if (!mStarted) { startMusic(0); return; }
+  if (mPlaying) {
+    mPlaying = false; player.classList.remove('on');
+    fadeVol(0, 350); setTimeout(() => { if (!mPlaying) audio.pause(); }, 360);
+  } else {
+    audio.play().then(() => { mPlaying = true; player.classList.add('on'); fadeVol(0.85, 500); }).catch(() => {});
+  }
+};
+document.addEventListener('visibilitychange', () => {
+  if (!mStarted) return;
+  if (document.hidden) audio.pause();
+  else if (mPlaying) audio.play().catch(() => {});
+});
+
+/* ---------- TỰ ĐỘNG CUỘN MƯỢT (DỪNG KHI NGƯỜI DÙNG CHẠM / BẤM / CUỘN) ---------- */
+let autoOn = false, autoRaf = 0, autoLast = 0, autoY = 0;
+function stopAutoScroll() {
+  if (!autoOn) return;
+  autoOn = false;
+  cancelAnimationFrame(autoRaf);
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => window.removeEventListener(ev, stopAutoScroll));
+}
+function startAutoScroll() {
+  if (RM || autoOn) return;
+  autoOn = true; autoLast = 0; autoY = window.scrollY;
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, stopAutoScroll, { passive: true }));
+  const step = t => {
+    if (!autoOn) return;
+    if (!autoLast) autoLast = t;
+    const dt = Math.min(50, t - autoLast); autoLast = t;
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    if (autoY >= maxY - 2) { stopAutoScroll(); return; }
+    if (!document.hidden) {
+      autoY += dt * 0.048; // ~48px/giây — nhịp đọc thiệp êm dịu
+      window.scrollTo({ top: autoY, behavior: 'instant' });
+    }
+    autoRaf = requestAnimationFrame(step);
+  };
+  autoRaf = requestAnimationFrame(step);
 }
 
-/* ---------- phong bì ---------- */
-const env = $('#env'); let opened = false;
-function openCard() {
+/* ---------- MỞ THIỆP + REVEAL SCROLL ---------- */
+document.body.classList.add('locked');
+function startReveal() {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('shown'); io.unobserve(en.target); }
+  }), { threshold: .1 });
+  $$('.clw-reveal').forEach(el => io.observe(el));
+}
+let opened = false;
+function openInvite() {
   if (opened) return; opened = true;
-  const t = (ms, f) => setTimeout(f, RM ? 0 : ms);
-  intro.classList.add('open'); env.classList.add('noanim');
-  M.started = true; if (M.want) go(M.i); else ui();
-  t(650, () => intro.classList.add('slide'));
-  t(1500, () => intro.classList.add('zoom'));
-  t(1900, () => { frame.classList.add('opened'); director(); startBarrage(); });
-  t(2700, () => intro.classList.add('done'));
+  $('#introWrap').classList.add('opening');
+  startMusic(0);
+  setTimeout(() => { document.body.classList.remove('locked'); shell.classList.add('opened'); startReveal(); }, RM ? 0 : 420);
+  setTimeout(() => { intro.classList.add('done'); startAutoScroll(); }, RM ? 0 : 1050);
 }
-env.addEventListener('click', openCard);
-env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); } });
-
-/* nền hai bên (desktop): ảnh mờ tông kem */
-const bg = new Image(); bg.onload = () => { $('#bg').style.backgroundImage = `url(${P.hero})`; }; bg.src = P.hero;
-document.title = `Thiệp mời cưới — ${g.short} & ${b.short}`;
+$('#openBtn').onclick = openInvite;
+$('#waxSeal').onclick = openInvite;

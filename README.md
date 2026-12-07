@@ -1,33 +1,35 @@
-# Wedding Gallery — An & Minh
+# Thiệp Cưới Online — Hoài Nam & Lệ Hằng
 
-Website gallery cưới responsive, thiết kế để nhiều khách cùng xem và gửi ảnh.
+Thiệp cưới điện tử một trang viết bằng **Vanilla HTML/CSS/JS** (không build step), thiết kế theo thiệp cứng giấy kem viền kép đỏ cam kết hợp trải nghiệm kể chuyện cuộn liền mạch kiểu CineLove.
 
-## Kiến trúc production
+## Cấu trúc nhanh
 
-```
-Khách truy cập → Cloudflare Pages / Vercel (frontend tĩnh)
-                          ↓
-                  Supabase Auth (admin/khách mời)
-                          ↓
-       Postgres (albums, photos, approvals) + Storage (ảnh gốc/webp)
-                          ↓
-              CDN + ảnh ký URL cho album riêng tư
+```text
+├── thiep/                 # Lõi thiệp cưới (index.html, style.css, app.js, assets/)
+├── docs/                  # Tài liệu kiến trúc, cấu hình, nội dung, trạng thái
+├── .agents/rules/         # Quy tắc làm việc cho AI agent
+└── .gitignore
 ```
 
-- **Khách** chỉ xem album đã công khai hoặc có mã mời.
-- **Người gửi ảnh** tải trực tiếp đến Storage bằng signed upload URL; ảnh ở trạng thái `pending`.
-- **Admin** duyệt ảnh; chính sách Row Level Security ngăn người khác xem file chưa duyệt.
-- Khi dùng thật, nên tạo ảnh thu nhỏ WebP qua Supabase Edge Function để giảm chi phí băng thông.
+## Cách chạy local
 
-## Chạy thử
+```powershell
+npx.cmd serve thiep -l 3000
+```
+Mở trình duyệt tại `http://localhost:3000`.
 
-Mở `index.html` trực tiếp, hoặc chạy bằng bất kỳ static server nào. Bản hiện tại dùng ảnh mẫu để có thể trình diễn ngay.
+## Link riêng cho từng nhà & từng khách
 
-## Đưa dữ liệu thật vào Supabase
+| Mục đích | Đường dẫn |
+| :--- | :--- |
+| **Thiệp Nhà Gái (Cô Dâu — Lệ Hằng)** | `/le-hang` hoặc `/le-hang?to=Chị%20Lan` |
+| **Thiệp Nhà Trai (Chú Rể — Hoài Nam)** | `/hoai-nam` hoặc `/hoai-nam?to=Anh%20Minh` |
+| **Xem cả 2 nhà (dạng tab)** | `/` hoặc `/thiep/` |
 
-1. Tạo một dự án Supabase, mở SQL Editor và chạy `supabase/schema.sql`.
-2. Tạo Storage bucket private tên `wedding-photos`.
-3. Kết nối frontend với Supabase JS (URL + publishable key) và thay handler tải ảnh trong `app.js` bằng signed upload URL. Không đặt service-role key ở frontend.
-4. Deploy thư mục này lên Cloudflare Pages hoặc Vercel. Với album riêng tư, đặt biến môi trường tại nền tảng deploy.
+## Cách deploy
 
-Không lưu ảnh cưới chỉ trong GitHub Pages: ảnh có thể bị công khai và không phù hợp cho dữ liệu cá nhân.
+- **Vercel / Cloudflare Pages**: kết nối repo GitHub, đặt **Root Directory** là `thiep`, để trống **Build Command** và **Output Directory**.
+- **GitHub Pages**: đẩy nội dung `thiep/` hoặc trỏ trang chủ tới `thiep/index.html`.
+- Sau khi có domain thật, cập nhật thẻ `<meta property="og:image">` trong `thiep/index.html` thành URL tuyệt đối để ảnh hiển thị đẹp trên Zalo/Messenger.
+
+Xem chi tiết cấu hình tại [docs/CONFIG_GUIDE.md](docs/CONFIG_GUIDE.md) và trạng thái hiện tại tại [docs/STATUS.md](docs/STATUS.md).
