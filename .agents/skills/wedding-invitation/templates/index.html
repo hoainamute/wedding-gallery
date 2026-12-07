@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="romantic-rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#c47b74" />
+  
+  <title>Thiệp Cưới Online</title>
+  
+  <!-- Open Graph Meta Tags (Tối ưu hiển thị link khi gửi qua Zalo / Facebook Messenger) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thiệp Cưới — Chúng Mình Kết Hôn Rồi!" />
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng mình." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80" />
+  
+  <!-- Google Fonts: Sang trọng, nhẹ nhàng -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="./invitation.css" />
+</head>
+<body>
+
+  <!-- Floating Music Toggle Button -->
+  <button id="musicToggle" class="music-toggle" aria-label="Bật/Tắt nhạc nền" title="Bật/Tắt nhạc nền">
+    🎵
+  </button>
+
+  <div class="invitation-wrapper">
+    <!-- 1. Hero Section -->
+    <header class="hero">
+      <p class="eyebrow">SAVE THE DATE</p>
+      <h1 class="hero-names">
+        <span class="groom-name">Chú Rể</span>
+        <span class="script-font">&amp;</span>
+        <span class="bride-name">Cô Dâu</span>
+      </h1>
+      
+      <div class="hero-image-wrap">
+        <img id="heroImage" src="" alt="Ảnh cưới" />
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Chúng mình sắp về chung một nhà!</p>
+
+      <!-- Countdown -->
+      <div class="countdown-box">
+        <div class="countdown-unit">
+          <span class="number" id="cdDays">00</span>
+          <span class="label">Ngày</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="number" id="cdHours">00</span>
+          <span class="label">Giờ</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="number" id="cdMins">00</span>
+          <span class="label">Phút</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="number" id="cdSecs">00</span>
+          <span class="label">Giây</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Lời Ngỏ & Giới Thiệu Cặp Đôi -->
+      <section class="section" id="couple">
+        <p class="eyebrow" id="msgSubtitle">THÔNG BÁO TIN VUI</p>
+        <h2 class="section-title" id="msgTitle">Trân Trọng Kính Mời</h2>
+        <p id="msgContent" style="color: var(--text-muted); max-width: 480px; margin: 0 auto;">
+          Lời ngỏ chân thành gửi tới người thân và bạn bè...
+        </p>
+
+        <div class="couple-cards">
+          <!-- Chú Rể -->
+          <div class="couple-card">
+            <img class="couple-avatar" id="groomAvatar" src="" alt="Chú Rể" />
+            <h3 class="couple-name groom-name">Chú Rể</h3>
+            <p class="eyebrow" style="margin-top: 4px;">CHÚ RỂ</p>
+            <p class="couple-parents" id="groomParents">Bố Mẹ</p>
+          </div>
+          <!-- Cô Dâu -->
+          <div class="couple-card">
+            <img class="couple-avatar" id="brideAvatar" src="" alt="Cô Dâu" />
+            <h3 class="couple-name bride-name">Cô Dâu</h3>
+            <p class="eyebrow" style="margin-top: 4px;">CÔ DÂU</p>
+            <p class="couple-parents" id="brideParents">Bố Mẹ</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Các Sự Kiện & Địa Điểm (Events) -->
+      <section class="section" id="events">
+        <p class="eyebrow">CHƯƠNG TRÌNH HÔN LỄ</p>
+        <h2 class="section-title">Thời Gian &amp; Địa Điểm</h2>
+        <div id="eventsList">
+          <!-- Đổ động từ wedding-config.js -->
+        </div>
+      </section>
+
+      <!-- 4. Album Ảnh Kỷ Niệm (Gallery) -->
+      <section class="section" id="gallery">
+        <p class="eyebrow">KHOẢNH KHẮC ĐẸP</p>
+        <h2 class="section-title">Album Kỷ Niệm</h2>
+        <div class="gallery-grid" id="galleryList">
+          <!-- Đổ động từ wedding-config.js -->
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <a href="./nam-hang.html" class="btn btn-outline" style="text-decoration: none;">
+            ✨ Khám phá Album ảnh cưới chi tiết ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Hộp Mừng Cưới (VietQR) -->
+      <section class="section" id="banking">
+        <p class="eyebrow">GỬI LỜI CHÚC PHÚC</p>
+        <h2 class="section-title">Hộp Mừng Cưới</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Sự hiện diện của quý vị là niềm vinh hạnh lớn nhất cho chúng mình. Nếu ở xa không thể tham dự, bạn có thể gửi quà mừng tại đây nhé!
+        </p>
+        <div class="qr-container" id="qrList">
+          <!-- Đổ động từ wedding-config.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="footer">
+      <p class="eyebrow">THANK YOU</p>
+      <h2 class="footer-names">
+        <span class="groom-name">Nam</span>
+        <span class="script-font">&amp;</span>
+        <span class="bride-name">Hằng</span>
+      </h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Rất hân hạnh được đón tiếp bạn và gia đình!
+      </p>
+    </footer>
+  </div>
+
+  <!-- Load Data Config Trước -->
+  <script src="./wedding-config.js"></script>
+  <!-- Load App Logic -->
+  <script src="./invitation.js"></script>
+</body>
+</html>
