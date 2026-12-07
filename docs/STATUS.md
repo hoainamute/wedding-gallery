@@ -28,7 +28,7 @@
 - [x] Gắn đủ STK & VietQR thật cho cả hai bên (Chú Rể `VCB 0181003610597`, Cô Dâu `VCB 1017042089`) và cập nhật giờ tiệc Nhà Trai (đón khách `11:00`, khai tiệc `11:30`).
 - [x] Tạo 2 đường dẫn riêng dễ phân biệt: `/le-hang` (Nhà Gái — Lệ Hằng & Hoài Nam, ưu tiên QR Cô Dâu) và `/hoai-nam` (Nhà Trai — Hoài Nam & Lệ Hằng, ưu tiên QR Chú Rể), hỗ trợ kèm `?to=Tên%20Khách`.
 - [ ] Tạo Google Apps Script Web App nối Google Sheet và dán URL vào `CONFIG.rsvpUrl`.
-- [ ] Deploy thư mục `thiep/` lên Vercel/Cloudflare Pages và đổi `og:image` trong `thiep/index.html` thành URL tuyệt đối.
+- [x] Deploy thành công trên Vercel (`https://lehang-hoainam-wedding-letter.vercel.app`) và cập nhật toàn bộ thẻ `og:image` / `og:url` sang URL tuyệt đối cho Zalo/Messenger.
 
 ## Lỗi đã biết
 - Khi chưa có file ảnh và nhạc thật trong `thiep/assets/`, DevTools sẽ báo 404 các file đó (giao diện vẫn chạy bình thường nhờ SVG placeholder và WebAudio piano).
