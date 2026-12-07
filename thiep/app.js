@@ -61,11 +61,7 @@ const CONFIG = {
   music: [
     { src: 'assets/music/Gặp Gỡ, Yêu Đương Và Được Bên Em.mp3', title: 'Gặp Gỡ, Yêu Đương Và Được Bên Em' }
   ],
-  wishes: [
-    { name: 'Gia đình bác Minh', time: '09:15 20/12/2026', text: 'Chúc hai cháu thương nhau trọn đời, nhà lúc nào cũng ấm êm.' },
-    { name: 'Hội bạn thân ĐH',   time: '14:20 22/12/2026', text: 'Mừng hạnh phúc hai bạn! Cùng nhau đi hết đoạn đường dài phía trước nhé.' },
-    { name: 'Chị Ngọc Lan',      time: '18:45 25/12/2026', text: 'Trăm năm tình viên mãn, bạc đầu nghĩa phu thê. Chúc mừng Nam & Hằng!' }
-  ],
+  wishes: [],
   rsvpUrl: '' // URL Google Apps Script Web App. Để trống = lưu tạm trên máy khách.
 };
 /* ============================================================================ */
