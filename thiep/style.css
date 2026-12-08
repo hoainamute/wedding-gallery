@@ -174,12 +174,7 @@ img{display:block;max-width:100%}
 .dir-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--olive);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white)}
 .dir-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4}
 
-/* ===== 6. DRESS CODE ===== */
-.dress-sub{font-size:12.5px;color:var(--gold);margin:-12px 0 16px}
-.swatches{display:flex;justify-content:center;gap:14px}
-.swatch{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-
-/* ===== 7. LỊCH TRÌNH NGÀY CƯỚI (VERTICAL TIMELINE) ===== */
+/* ===== 6. LỊCH TRÌNH NGÀY CƯỚI (VERTICAL TIMELINE) ===== */
 .tl{position:relative;max-width:340px;margin:0 auto;padding:6px 0}
 .tl::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:var(--gold-soft);transform:translateX(-.5px)}
 .tl-row{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:8px;padding:12px 0}
@@ -204,29 +199,10 @@ img{display:block;max-width:100%}
 .wcard-hd time{font-size:10.5px;color:var(--muted)}
 .wcard p{font-size:13px;line-height:1.55;color:#555743}
 
-/* ===== 9. HỘP QUÀ MỪNG (2 PHONG BÌ HOA RUM NGHIÊNG) ===== */
-.gift-env-wrap{position:relative;height:190px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin:4px 0 10px}
-.gift-env{position:relative;width:128px;height:166px;border-radius:8px;background:linear-gradient(155deg,#fcfbf6,#ecece0);
-  border:1px solid var(--gold-soft);box-shadow:0 12px 26px rgba(62,65,32,.14);overflow:hidden;transition:transform .4s var(--e)}
-.gift-env.e1{transform:translateX(14px) rotate(-13deg);z-index:2}
-.gift-env.e2{transform:translateX(-14px) translateY(8px) rotate(12deg);z-index:1;width:112px;height:146px}
-.gift-env-wrap:hover .e1{transform:translateX(10px) translateY(-6px) rotate(-15deg)}
-.gift-env-wrap:hover .e2{transform:translateX(-10px) translateY(2px) rotate(15deg)}
-.gift-env .flap-v{position:absolute;top:0;left:0;right:0;height:52px;background:#eef0e4;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid var(--gold-soft)}
-.gift-env svg{position:absolute;bottom:-8px;right:-10px;width:110px;opacity:.88}
-.gift-hint{font-size:12.5px;color:var(--olive);margin-bottom:26px}
-.footer-thanks{font-size:12px;color:var(--muted);line-height:1.65;max-width:300px;margin:0 auto 10px}
-.footer-copy{font-size:11px;color:var(--gold);letter-spacing:.12em;padding-bottom:calc(var(--sab) + 46px)}
-
-/* ===== MODAL, NÚT NHẠC, LIGHTBOX FIXED TOÀN MÀN HÌNH ===== */
-.modal{position:fixed;inset:0;z-index:80;background:rgba(44,46,30,.65);display:grid;place-items:center;padding:20px}
-.modal-card{position:relative;width:100%;max-width:380px;background:var(--bg);border-radius:14px;padding:26px 22px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.3)}
-.modal-x{position:absolute;top:12px;right:12px;width:32px;height:32px;display:grid;place-items:center;color:var(--olive)}
-.modal-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
-.qr-wrap{width:196px;margin:12px auto;padding:8px;background:#fff;border:1px solid var(--line);border-radius:10px}
-.qr-wrap img{width:100%;height:auto}
-.qr-no{font-size:20px;font-weight:600;letter-spacing:.06em;color:var(--olive);margin-bottom:4px}
-.qr-meta{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+/* ===== 9. LỜI CẢM ƠN & FOOTER ===== */
+.footer-sec{padding-top:24px}
+.footer-thanks{font-size:13.5px;color:var(--olive);line-height:1.75;max-width:340px;margin:14px auto 12px;font-style:italic}
+.footer-copy{font-size:11.5px;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;padding-bottom:calc(var(--sab) + 46px)}
 
 /* ===== NÚT NHẠC TRÒN GÓC DƯỚI PHẢI ===== */
 .music-fab{position:fixed;bottom:calc(var(--sab) + 22px);right:22px;z-index:45;display:flex;align-items:center;gap:6px}
@@ -286,9 +262,6 @@ img{display:block;max-width:100%}
   .gb-form,.wishes{max-width:600px}
   .intro-card{padding:64px 48px 44px}
   .intro-names{font-size:56px}
-  .gift-env-wrap{height:230px}
-  .gift-env{width:154px;height:200px}
-  .gift-env.e2{width:136px;height:176px}
 }
 
 @media (prefers-reduced-motion:reduce){

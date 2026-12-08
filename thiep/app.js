@@ -4,14 +4,8 @@ const MAP_SEARCH = q => 'https://www.google.com/maps/search/?api=1&query=' + enc
 const MAP_EMBED  = q => 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
 
 const CONFIG = {
-  groom: {
-    short: 'Hoài Nam', full: 'Nguyễn Hoài Nam', rank: 'Út Nam',
-    bank: { bankId: 'VCB', name: 'Vietcombank', no: '0181003610597', holder: 'NGUYEN HOAI NAM', qr: '' }
-  },
-  bride: {
-    short: 'Lệ Hằng', full: 'Trần Đoàn Lệ Hằng', rank: 'Út Nữ',
-    bank: { bankId: 'VCB', name: 'Vietcombank', no: '1017042089', holder: 'TRAN DOAN LE HANG', qr: '' }
-  },
+  groom: { short: 'Hoài Nam', full: 'Nguyễn Hoài Nam', rank: 'Út Nam' },
+  bride: { short: 'Lệ Hằng',  full: 'Trần Đoàn Lệ Hằng', rank: 'Út Nữ' },
   ymd: [2027, 1, 1],
   date: '2027-01-01T08:00:00+07:00',
   dateLong: '01 tháng 01, 2027',
@@ -41,7 +35,6 @@ const CONFIG = {
       mapEmbed: 'https://maps.google.com/maps?q=12.8368363,109.3649711(Nh%C3%A0+h%C3%A0ng+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+C%C3%B4ng+Quang)&t=&z=16&ie=UTF8&iwloc=&output=embed'
     }
   },
-  dressCode: ['#2b2a28', '#a78555', '#edeae1'],
   timeline: [
     { time: '08:00', title: 'Lễ Vu Quy tại tư gia Nhà Gái' },
     { time: '09:00', title: 'Lễ Tân Hôn tại tư gia Nhà Trai' },
@@ -279,14 +272,7 @@ stage.innerHTML = `
   <div id="mapBlock" class="clw-reveal">${mapBlockHtml(activeSide)}</div>
 </section>
 
-<!-- 6. DRESS CODE -->
-<section class="sec">
-  <h2 class="sec-title clw-reveal">DRESS CODE</h2>
-  <p class="dress-sub clw-reveal">Trang phục dự tiệc</p>
-  <div class="swatches clw-reveal">${CONFIG.dressCode.map(c => `<span class="swatch" style="background:${c}"></span>`).join('')}</div>
-</section>
-
-<!-- 7. LỊCH TRÌNH NGÀY CƯỚI -->
+<!-- 6. LỊCH TRÌNH NGÀY CƯỚI -->
 <section class="sec">
   <div class="side-lily ml" aria-hidden="true">${CALLA}</div>
   <h2 class="sec-title clw-reveal">LỊCH TRÌNH NGÀY CƯỚI</h2>
@@ -314,15 +300,10 @@ stage.innerHTML = `
   <div class="wishes clw-reveal" id="wishesList"></div>
 </section>
 
-<!-- 9. HỘP QUÀ MỪNG (2 PHONG BÌ HOA RUM) -->
-<section class="sec" id="sec-gift">
+<!-- 9. LỜI CẢM ƠN & FOOTER -->
+<section class="sec footer-sec" id="sec-footer">
   <div class="side-lily mr" aria-hidden="true">${CALLA}</div>
-  <h2 class="sec-title clw-reveal">HỘP QUÀ MỪNG</h2>
-  <div class="gift-env-wrap clw-reveal" id="openGift" role="button" tabindex="0" aria-label="Nhấn để mở hộp quà mừng">
-    <div class="gift-env e1"><div class="flap-v"></div>${CALLA}</div>
-    <div class="gift-env e2"><div class="flap-v"></div>${CALLA}</div>
-  </div>
-  <p class="gift-hint clw-reveal">Nhấn để mở</p>
+  <div class="fleur-div clw-reveal"><i></i><span>❦</span><i></i></div>
   <p class="footer-thanks clw-reveal">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!</p>
   <p class="footer-copy">${firstP.short} &amp; ${secondP.short} · 01.01.2027</p>
 </section>`;
@@ -409,34 +390,6 @@ $('.nx', lbEl).onclick = () => lbShow(lbI + 1);
 lbEl.addEventListener('pointerdown', e => { if (!e.target.closest('button')) lbSx = e.clientX; });
 lbEl.addEventListener('pointerup', e => { const dx = e.clientX - lbSx; if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1)); });
 addEventListener('keydown', e => { if (lbEl.hidden) return; if (e.key === 'Escape') lbEl.hidden = true; if (e.key === 'ArrowRight') lbShow(lbI + 1); if (e.key === 'ArrowLeft') lbShow(lbI - 1); });
-
-/* ---------- HỘP QUÀ MỪNG MODAL (VIETQR) ---------- */
-const giftModal = $('#giftModal');
-const qrUrl = p => p.bank.qr || `https://img.vietqr.io/image/${p.bank.bankId}-${p.bank.no}-compact2.png?accountName=${encodeURIComponent(p.bank.holder)}&addInfo=${encodeURIComponent('Mung cuoi ' + p.short)}`;
-function renderGiftModal(side) {
-  const p = side === 'groom' ? g : b;
-  giftModal.innerHTML = `<div class="modal-card">
-    <button class="modal-x" id="closeGift" aria-label="Đóng"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
-    <h3 class="sec-title" style="margin-bottom:12px">HỘP QUÀ MỪNG</h3>
-    <div class="tabs" style="margin-bottom:8px">
-      <button aria-selected="${side === 'groom'}" data-gm="groom">Chú Rể</button>
-      <button aria-selected="${side === 'bride'}" data-gm="bride">Cô Dâu</button>
-    </div>
-    <div class="qr-wrap"><img src="${qrUrl(p)}" alt="Mã VietQR ${p.short}"></div>
-    <div class="qr-no">${p.bank.no}</div>
-    <p class="qr-meta">${p.bank.name} · <strong>${p.bank.holder}</strong></p>
-    <button type="button" class="rsvp-cta" id="copyStk">Sao chép số tài khoản</button>
-  </div>`;
-  $('#closeGift').onclick = () => { giftModal.hidden = true; };
-  $$('[data-gm]', giftModal).forEach(x => x.onclick = () => renderGiftModal(x.dataset.gm));
-  $('#copyStk').onclick = () => {
-    navigator.clipboard?.writeText(p.bank.no).catch(() => {});
-    $('#copyStk').textContent = 'Đã sao chép!';
-    setTimeout(() => { if ($('#copyStk')) $('#copyStk').textContent = 'Sao chép số tài khoản'; }, 1800);
-  };
-}
-$('#openGift').onclick = () => { giftModal.hidden = false; renderGiftModal(activeSide === 'trai' ? 'groom' : 'bride'); };
-giftModal.addEventListener('click', e => { if (e.target === giftModal) giftModal.hidden = true; });
 
 /* ---------- SỔ LƯU BÚT & RSVP ---------- */
 const wishes = [...CONFIG.wishes];

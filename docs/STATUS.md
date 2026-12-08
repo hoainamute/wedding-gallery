@@ -26,7 +26,8 @@
 - [ ] Thay ảnh cưới thật (`.webp`) và ảnh OpenGraph `og.jpg` (`1200×630`) vào `thiep/assets/photos/`.
 - [ ] Chép file nhạc `mot-doi.mp3` (*Một Đời — Bùi Trường Linh*) vào `thiep/assets/music/` và đổi `CONFIG.music[0].src` (hiện đang chạy tạm file thật `wedding-demo.mp3` — *Gymnopédie No. 1*, CC-BY Incompetech).
 - [x] Gắn đủ STK & VietQR thật cho cả hai bên (Chú Rể `VCB 0181003610597`, Cô Dâu `VCB 1017042089`) và cập nhật giờ tiệc Nhà Trai (đón khách `11:00`, khai tiệc `11:30`).
-- [x] Tạo 2 đường dẫn riêng dễ phân biệt: `/le-hang` (Nhà Gái — Lệ Hằng & Hoài Nam, ưu tiên QR Cô Dâu) và `/hoai-nam` (Nhà Trai — Hoài Nam & Lệ Hằng, ưu tiên QR Chú Rể), hỗ trợ kèm `?to=Tên%20Khách`.
+- [x] Tạo 2 đường dẫn riêng dễ phân biệt: `/le-hang` (Nhà Gái — Lệ Hằng & Hoài Nam) và `/hoai-nam` (Nhà Trai — Hoài Nam & Lệ Hằng), hỗ trợ kèm `?to=Tên%20Khách`.
+- [x] Đã gỡ hoàn toàn mục Hộp quà mừng, mã QR ngân hàng và Dress Code theo yêu cầu (giữ lời cảm ơn & footer Hoa Rum Trắng tinh tế).
 - [ ] Tạo Google Apps Script Web App nối Google Sheet và dán URL vào `CONFIG.rsvpUrl`.
 - [x] Deploy thành công trên Vercel (`https://lehang-hoainam-wedding-letter.vercel.app`) và cập nhật toàn bộ thẻ `og:image` / `og:url` sang URL tuyệt đối cho Zalo/Messenger.
 
